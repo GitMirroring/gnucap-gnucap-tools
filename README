@@ -1,0 +1,38 @@
+CONTENTS
+
+gnucap.mk: compile gnucap plugins.
+c_attach.so: auto-compile during attach
+
+USAGE
+
+just build a plugin
+$ gnucap.mk <target>
+
+auto-compile and attach
+$ gnucap -a c_attach.so -a another_plugin.cc
+or
+$ gnucap -a c_attach.so
+gnucap> attach some_plugin.cc
+
+BUILD
+
+type
+
+$ make
+$ make install
+
+to build for other flavors, e.g. gnucap-uf, type
+
+$ make SUFFIX=-uf
+
+TODO
+
+testing
+
+LIMITATIONS
+
+probably incomplete
+
+BUGS
+
+later

@@ -1,0 +1,22 @@
+#!@WHICH_MAKE@ -f
+
+help:
+	@echo "$(lastword $(MAKEFILE_LIST)) <target>"
+
+prefix = @prefix@
+AM_V_CXX_ = @echo CXX $@;
+AM_V_CXX_0 = @echo CXX $@;
+AM_V_CXX = $(AM_V_CXX_$V)
+
+GNUCAP_CONF = $(shell which gnucap-conf$(SUFFIX))
+
+CXX = $(shell $(GNUCAP_CONF) --cxx)
+CPPFLAGS = $(shell $(GNUCAP_CONF) --cppflags) -DADD_VERSION -DPIC
+CXXFLAGS = $(shell $(GNUCAP_CONF) --cxxflags)
+LDFLAGS = $(shell $(GNUCAP_CONF) --ldflags)
+LIBDIR = $(shell $(GNUCAP_CONF) --libdir)
+EXEC_PREFIX   = $(shell $(GNUCAP_CONF) --exec-prefix)
+
+# non GNUCAP_-prefixed variables are meant to override stuff.
+%.so: %.cc
+	$(AM_V_CXX)$(CXX) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $< -shared -fPIC -DPIC $(LDFLAGS) $(GNUCAP_LDFLAGS) $(LIBS) $(GNUCAP_LIBS) -o $@

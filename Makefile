@@ -1,0 +1,66 @@
+GNUCAP_CONF = $(shell which gnucap-conf$(SUFFIX))
+
+include Make.override
+
+ifneq ($(GNUCAP_CONF),)
+    CXX = $(shell $(GNUCAP_CONF) --cxx)
+    GNUCAP_CPPFLAGS = $(shell $(GNUCAP_CONF) --cppflags) -DADD_VERSION -DPIC
+    GNUCAP_CXXFLAGS = $(shell $(GNUCAP_CONF) --cxxflags)
+	 GNUCAP_LIBDIR   = $(shell $(GNUCAP_CONF) --libdir)
+	 GNUCAP_EXEC_PREFIX   = $(shell $(GNUCAP_CONF) --exec-prefix)
+else
+    $(info no gnucap-conf, this will not work)
+endif
+
+WHICH_MAKE = $(shell which make)
+
+GNUCAP_CXXFLAGS+= -fPIC -shared
+
+GNUCAP_MAKE = gnucap.mk${SUFFIX}
+EXEC_FILES = ${GNUCAP_MAKE}
+PLUGIN_FILES = c_attach.so
+
+CLEANFILES = ${EXEC_FILES}
+
+all: $(EXEC_FILES) ${PLUGIN_FILES}
+
+gnucap.mk${SUFFIX}: gnucap.mk.in
+	sed -e s/@CXX@/g++/ \
+	    -e s/@SUFFIX@/${SUFFIX}/ \
+	    -e 's#@WHICH_MAKE@#${WHICH_MAKE}#' \
+	    < $< > $@
+	chmod +x $@
+
+c_attach.so: CPPFLAGS += "-DGNUCAP_MAKE=\"${GNUCAP_MAKE}\""
+c_attach.so: CPPFLAGS += "-DGNUCAP_CPPFLAGS=\"${GNUCAP_CPPFLAGS}\""
+
+%.so: %.cc
+	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(LIBS)
+
+hellocheck: ${PLUGIN_FILES}
+	GNUCAP_MAKE=./${GNUCAP_MAKE}\
+	   echo end | gnucap${SUFFIX} -a ./c_attach.so -a ./hello.cc | grep hello
+	
+loadcheck: ${EXEC_FILES}
+	./gnucap.mk${SUFFIX} bm_wrapper.so
+	echo end | gnucap${SUFFIX} -a ./bm_wrapper.so
+
+check: loadcheck hellocheck
+
+.PHONY: check loadcheck hellocheck
+
+install: $(EXEC_FILES)
+	-install -d $(GNUCAP_EXEC_PREFIX)/bin
+	install $(EXEC_FILES) $(GNUCAP_EXEC_PREFIX)/bin
+
+uninstall:
+	(cd $(GNUCAP_EXEC_PREFIX)/bin; rm $(EXEC_FILES))
+
+clean:
+	rm -f $(CLEANFILES)
+
+distclean: clean
+	rm Make.override
+
+Make.override:
+	[ -e $@ ] || echo "# here you may override settings" > $@
