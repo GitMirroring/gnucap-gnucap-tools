@@ -7,7 +7,8 @@ ifneq ($(GNUCAP_CONF),)
     GNUCAP_CPPFLAGS = $(shell $(GNUCAP_CONF) --cppflags) -DADD_VERSION -DPIC
     GNUCAP_CXXFLAGS = $(shell $(GNUCAP_CONF) --cxxflags)
 	 GNUCAP_LIBDIR   = $(shell $(GNUCAP_CONF) --libdir)
-	 GNUCAP_EXEC_PREFIX   = $(shell $(GNUCAP_CONF) --exec-prefix)
+	 GNUCAP_PKGLIBDIR = $(shell $(GNUCAP_CONF) --pkglibdir)
+	 GNUCAP_EXEC_PREFIX = $(shell $(GNUCAP_CONF) --exec-prefix)
 else
     $(info no gnucap-conf, this will not work)
 endif
@@ -49,9 +50,11 @@ check: loadcheck hellocheck
 
 .PHONY: check loadcheck hellocheck
 
-install: $(EXEC_FILES)
+install: $(EXEC_FILES) ${PLUGIN_FILES}
 	-install -d $(GNUCAP_EXEC_PREFIX)/bin
+	-install -d $(GNUCAP_PKGLIBDIR)
 	install $(EXEC_FILES) $(GNUCAP_EXEC_PREFIX)/bin
+	install $(PLUGIN_FILES) $(GNUCAP_PKGLIBDIR)
 
 uninstall:
 	(cd $(GNUCAP_EXEC_PREFIX)/bin; rm $(EXEC_FILES))
