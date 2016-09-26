@@ -18,7 +18,7 @@ GNUCAP_CXXFLAGS+= -fPIC -shared
 
 GNUCAP_MAKE = gnucap.mk${SUFFIX}
 EXEC_FILES = ${GNUCAP_MAKE}
-PLUGIN_FILES = c_attach.so
+PLUGIN_FILES = c_make_attach.so
 
 CLEANFILES = ${EXEC_FILES}
 
@@ -31,15 +31,15 @@ gnucap.mk${SUFFIX}: gnucap.mk.in
 	    < $< > $@
 	chmod +x $@
 
-c_attach.so: CPPFLAGS += "-DGNUCAP_MAKE=\"${GNUCAP_MAKE}\""
-c_attach.so: CPPFLAGS += "-DGNUCAP_CPPFLAGS=\"${GNUCAP_CPPFLAGS}\""
+c_make_attach.so: CPPFLAGS += "-DGNUCAP_MAKE=\"${GNUCAP_MAKE}\""
+c_make_attach.so: CPPFLAGS += "-DGNUCAP_CPPFLAGS=\"${GNUCAP_CPPFLAGS}\""
 
 %.so: %.cc
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(LIBS)
 
 hellocheck: ${PLUGIN_FILES}
 	GNUCAP_MAKE=./${GNUCAP_MAKE}\
-	   echo end | gnucap${SUFFIX} -a ./c_attach.so -a ./hello.cc | grep hello
+	   echo end | gnucap${SUFFIX} -a ./c_make_attach.so -a ./hello.cc | grep hello
 	
 loadcheck: ${EXEC_FILES}
 	./gnucap.mk${SUFFIX} bm_wrapper.so
