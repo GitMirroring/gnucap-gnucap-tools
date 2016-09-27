@@ -6,6 +6,7 @@ ifneq ($(GNUCAP_CONF),)
     CXX = $(shell $(GNUCAP_CONF) --cxx)
     GNUCAP_CPPFLAGS = $(shell $(GNUCAP_CONF) --cppflags) -DADD_VERSION -DPIC
     GNUCAP_CXXFLAGS = $(shell $(GNUCAP_CONF) --cxxflags)
+    GNUCAP_LDFLAGS = $(shell $(GNUCAP_CONF) --ldflags)
 	 GNUCAP_LIBDIR   = $(shell $(GNUCAP_CONF) --libdir)
 	 GNUCAP_PKGLIBDIR = $(shell $(GNUCAP_CONF) --pkglibdir)
 	 GNUCAP_EXEC_PREFIX = $(shell $(GNUCAP_CONF) --exec-prefix)
@@ -28,6 +29,9 @@ all: $(EXEC_FILES) ${PLUGIN_FILES}
 gnucap.mk${SUFFIX}: gnucap.mk.in
 	sed -e s/@CXX@/g++/ \
 	    -e s/@SUFFIX@/${SUFFIX}/ \
+	    -e 's#@GNUCAP_CPPFLAGS@#${GNUCAP_CPPFLAGS}#' \
+	    -e 's#@GNUCAP_LDFLAGS@#${GNUCAP_LDFLAGS}#' \
+	    -e 's#@GNUCAP_CXXFLAGS@#${GNUCAP_CXXFLAGS}#' \
 	    -e 's#@WHICH_MAKE@#${WHICH_MAKE}#' \
 	    < $< > $@
 	chmod +x $@
