@@ -1,0 +1,21 @@
+gcap. an alternative/experimental main with stuff i find useful
+
+(not everything makes sense yet)
+
+essentially gnucap top level plus
+- readline persistent history
+- -v switch ("verilog mode")
+- make relative includes work
+- GNUCAP_INCLUDEPATH environment
+- -I, "append to includepath"
+- `(un)define, `if(n)def etc.
+- -D, -U (un)define macros
+
+TODO/WIP
+- -b missing (incomplete)
+- per directory rc
+- config.h
+- automated tests
+- undef-all/reset command
+- verilog `constants?
+- exit codes (fix exception handling)
