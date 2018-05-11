@@ -1,0 +1,15 @@
+verilog
+
+`define DOIT
+
+`endif
+
+`else
+
+`ifdef DOIT
+resistor R(0,1);
+`endif
+`endif
+
+list
+end

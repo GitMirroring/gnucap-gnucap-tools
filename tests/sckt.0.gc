@@ -1,0 +1,27 @@
+
+verilog
+
+module a(cc,c);
+
+`if 1
+parameter p=3
+`endif
+
+vcvs #(.gain(p)) ss2(cc 0 c 0);
+
+endmodule
+
+
+a #() x(2 1);
+a #(.p(2)) x(3 1);
+
+list
+
+spice
+.options noinsensitive
+
+V1 1 0 pulse iv=0 pv=1 rise=1
+.print tran v(nodes)
+.tran 1
+
+.end

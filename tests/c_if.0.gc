@@ -1,0 +1,21 @@
+verilog
+
+`if 1
+
+resistor R1(0,1);
+
+list
+
+`endif
+
+`if 1
+resistor R2(0,1);
+list
+`endif
+
+resistor R3(0,1);
+list
+
+// unmatched
+`endif
+end

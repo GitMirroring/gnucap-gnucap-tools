@@ -1,0 +1,23 @@
+GNUCAP = ../gncp
+GCENV =
+
+TESTS = \
+	c_if.0.gc \
+	c_if.1.gc \
+	c_if.2.gc \
+	sckt.0.gc \
+	sckt.1.gc \
+	sckt.2.gc
+
+LOGS = ${TESTS:%=%.log}
+OUTS = ${TESTS:%=%.out}
+
+check: ${LOGS}
+
+${OUTS}: %.out: %
+	${GCENV} ${GNUCAP} < $< | sed -e '1,/^default\ plugins/d' > $@
+
+${LOGS}: %.log: %.out %.ref
+	diff $*.out $*.ref > $@
+
+.PHONY: ${OUTS}

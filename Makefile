@@ -68,9 +68,8 @@ clean :
 	rm -f $(CLEANFILES)
 	rm -f *.o *~
 
-# not yet. please consider in packaging
-check:
-	@:
+check: all
+	$(MAKE) $@ -C tests
 
 distclean: clean
 	rm Make.override
