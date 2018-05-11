@@ -81,7 +81,7 @@ struct JMP_BUF{
 } env;
 /*--------------------------------------------------------------------------*/
 static void sign_on(void)
-{ untested();
+{
 	IO::mstdout <<
 		"Gnucap : The Gnu Circuit Analysis Package\n"
 		"Never trust any version less than 1.0\n"
@@ -97,40 +97,40 @@ static void sign_on(void)
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 static void prepare_env()
-{ untested();
+{
 	static const char* plugpath="PLUGPATH=" GNUCAP_PLUGPATH
 		"\0         (reserved space)                 ";
 
 	std::string ldlpath = OS::getenv("LD_LIBRARY_PATH");
 	if (ldlpath != "") {untested();
 		ldlpath += ":";
-	}else{ untested();
+	}else{
 	}
 	assert(strlen("PLUGPATH=") == 9);
 	OS::setenv("GNUCAP_PLUGPATH", ldlpath + (plugpath+9), false);
 }
 /*--------------------------------------------------------------------------*/
 static void read_startup_files(void)
-{ untested();
-	{ untested();
+{
+	{
 		// TODO: look in $HOME/.gnucap/config:/etc/gnucap/config
 		std::string name = findfile(SYSTEMSTARTFILE, SYSTEMSTARTPATH, R_OK);
 		if (name != "") {untested();
 			CMD::command("include " + name, &CARD_LIST::card_list);
-		}else{ untested();
+		}else{
 			CMD::command(std::string("load " DEFAULT_PLUGINS), &CARD_LIST::card_list);
 		}
 	}
-	{ untested();
+	{
 		// TODO: also scan parent directories
 		std::string name = findfile(USERSTARTFILE, USERSTARTPATH, R_OK);
 		if (name != "") {untested();
 			CMD::command("include " + name, &CARD_LIST::card_list);
-		}else{ untested();
+		}else{
 		}
 	}
 	//CMD::command("clear", &CARD_LIST::card_list);
-	if (!OPT::language) { untested();
+	if (!OPT::language) {
 		OPT::language = language_dispatcher[DEFAULT_LANGUAGE];
 
 		for(DISPATCHER<LANGUAGE>::const_iterator
@@ -140,7 +140,7 @@ static void read_startup_files(void)
 	}else{untested();
 		// already have a language specified in a startup file
 	}
-	if (OPT::language) { untested();
+	if (OPT::language) {
 		OPT::case_insensitive = OPT::language->case_insensitive();
 		OPT::units            = OPT::language->units();
 	}else{ untested();
@@ -191,20 +191,20 @@ extern "C" {
 }
 /*--------------------------------------------------------------------------*/
 static void setup_traps(void)
-{ untested();
+{
 	signal(SIGFPE,sig_fpe);
 	signal(SIGINT,sig_int);
 	//signal(SIGABRT,sig_abrt);
 }
 /*--------------------------------------------------------------------------*/
 static void process_cmd_line(int argc, char * const*argv)
-{ untested();
+{
   int opt;
   int nsecs, tfnd=0;
   CS cmd(CS::_STRING, "");
 
   nsecs = 0;
-  try{ untested();
+  try{
     while ((opt = getopt(argc, argv, "a:b:c:i:vI:D:U:")) != -1) { untested();
       switch (opt) { untested();
         case 'a': untested();
@@ -258,14 +258,14 @@ static void process_cmd_line(int argc, char * const*argv)
 /*--------------------------------------------------------------------------*/
 class MAIN{
 public:
-  explicit MAIN(){ untested();
+  explicit MAIN(){
 #ifdef HAVE_LIBREADLINE
     std::string gh = std::string(getenv("HOME")) + "/.gnucap_history";
     char str[BUFLEN];
     std::ifstream file;
     file.open(gh.c_str());
-    if( file ){ untested();
-      while(file.getline(str, BUFLEN)) { untested();
+    if( file ){
+      while(file.getline(str, BUFLEN)) {
         add_history(str);
       }
     }else{ untested();
@@ -273,7 +273,7 @@ public:
     file.close();
 #endif
   }
-  ~MAIN(){ untested();
+  ~MAIN(){
     plclose();
     outreset();
 
@@ -288,7 +288,7 @@ public:
 
     if(err){ untested();
       error(bDANGER, "Error writing history %d\n", err);
-    }else{ untested();
+    }else{
     }
   }
 
@@ -299,23 +299,23 @@ private:
 } main_;
 /*--------------------------------------------------------------------------*/
 int main(int argc, char *const* argv)
-{ untested();
+{
   return main_(argc, argv);
 }
 /*--------------------------------------------------------------------------*/
 int MAIN::operator()(int argc, char *const* argv)
-{ untested();
+{
   prepare_env();
   CKT_BASE::_sim = &_sim_data;
   CKT_BASE::_probe_lists = &_probe_lists;
-  try { untested();
+  try {
 
     SET_RUN_MODE xx(rBATCH);
     sign_on();
-    if (!sigsetjmp(env.p, true)) { untested();
+    if (!sigsetjmp(env.p, true)) {
       read_startup_files();
       setup_traps();
-      try { untested();
+      try {
         process_cmd_line(argc, argv);
       }catch (Exception_Quit& e) { untested();
         throw;
@@ -327,13 +327,13 @@ int MAIN::operator()(int argc, char *const* argv)
       return 0; // check?
     }
 
-    { untested();
+    {
       SET_RUN_MODE xx(rINTERACTIVE);
       CS cmd(CS::_STDIN);
-      for (;;) { untested();
-        if (!sigsetjmp(env.p, true)) { untested();
-          try { untested();
-            if (OPT::language) { untested();
+      for (;;) {
+        if (!sigsetjmp(env.p, true)) {
+          try {
+            if (OPT::language) {
               OPT::language->parse_top_item(cmd, &CARD_LIST::card_list);
             }else{untested();
               CMD::cmdproc(cmd.get_line(I_PROMPT), &CARD_LIST::card_list);

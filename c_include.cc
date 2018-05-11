@@ -35,7 +35,7 @@ namespace {
 class CMD_INCLUDE : public CMD {
 public:
   void do_it(CS& cmd, CARD_LIST* Scope)
-  {
+  { untested();
     trace0("CMD_INCLUDE::do_it");
     unsigned here = cmd.cursor();
     char* dirtmp=NULL;
@@ -43,13 +43,13 @@ public:
     char buf[PATH_MAX];
     char* cwd;
     cwd = getcwd(buf, PATH_MAX);
-    try {
+    try { untested();
       std::string file_name;
       cmd >> file_name;
       trace1("include", file_name);
 
 #if 0
-		if (file_name.c_str()[0]){
+		if (file_name.c_str()[0]){ untested();
 			if (file_name.c_str()[0] == '$'){ untested();
 				trace1("have dollar", file_name);
 				PARAMETER<std::string> a(file_name.c_str()+1);
@@ -74,7 +74,7 @@ public:
 		trace3("...", full_file_name, gnucap_includepath, base);
 
       CS file(CS::_INC_FILE, std::string(full_file_name));
-      for (;;) {
+      for (;;) { untested();
         trace2(" CMD_INCLUDE::do_it >", file_name , (OPT::language) );
 		  OPT::language->parse_top_item(file, Scope);
       }
