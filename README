@@ -1,8 +1,7 @@
-gcap. an alternative/experimental main with stuff i find useful
+gcap. an alternative/experimental main with stuff I find useful
 
-(not everything makes sense yet)
+== like gnucap main executable plus
 
-essentially gnucap top level plus
 - readline persistent history
 - -v switch ("verilog mode")
 - make relative includes work
@@ -11,11 +10,27 @@ essentially gnucap top level plus
 - `(un)define, `if(n)def etc.
 - -D, -U (un)define macros
 
-TODO/WIP
-- -b missing (incomplete)
+== installation
+
+$ make install
+
+== examples
+
+$ gcap                    # interactive shell
+$ gcap -v file.c          # process verilog file
+$ gcap -I/path/to/stuff   # append to `include path
+
+== TODO/WIP
+
+- -b is still missing (and other slight deviations)
+- load plugins instead of linking
 - per directory rc
-- config.h
+- config.h (cleanup build)
 - automated tests
-- undef-all/reset command
-- verilog `constants?
+- undef-all/reset command (hook into clear)
+- verilog `constant expansion
 - exit codes (fix exception handling)
+
+== BUGS/LIMITATIONS
+
+verilog `directives are context sensitive.

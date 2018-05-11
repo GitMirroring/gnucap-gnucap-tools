@@ -30,27 +30,27 @@ GNUCAP_CPPFLAGS+= -DDEFAULT_LANGUAGE=\"acs\"
 GNUCAP_CPPFLAGS+= -DHAVE_LIBREADLINE
 
 MODULES = c_include.so c_vpp.so
-EXECUTABLES = gcap
-CLEANFILES = ${MODULES}
+EXECUTABLES = gncp
+CLEANFILES = ${MODULES} ${EXECUTABLES}
 
 all: ${EXECUTABLES} ${MODULES}
 
 LIBS = ${GNUCAP_LIBS} -lreadline
 
-%.so : %.o
-	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
-
 %.o: %.cc
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -fPIC -shared -c -o $@ $<
 
-gcap: main.o c_include.o c_vpp.o
+%.so: %.o
+	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
+
+gncp: main.o c_include.o c_vpp.o
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $+ $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =
 
-install : $(EXECUTABLES) $(MODULES) $(EXAMPLES) README
-	#-install -d $(DESTDIR)$(GNUCAP_PKGLIBDIR)
-	#install $(MODULES) $(DESTDIR)$(GNUCAP_PKGLIBDIR)
+install: $(EXECUTABLES) $(MODULES) $(EXAMPLES) README
+	-install -d $(DESTDIR)$(GNUCAP_PKGLIBDIR)
+	install $(MODULES) $(DESTDIR)$(GNUCAP_PKGLIBDIR)
 
 	-install -d $(DESTDIR)$(GNUCAP_PREFIX)/bin
 	install $(EXECUTABLES) $(DESTDIR)$(GNUCAP_PREFIX)/bin
@@ -66,6 +66,7 @@ uninstall :
 
 clean :
 	rm -f $(CLEANFILES)
+	rm -f *.o *~
 
 # not yet. please consider in packaging
 check:

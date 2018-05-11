@@ -38,9 +38,7 @@
 # include <readline/history.h>
 # include <fstream>
 #endif
-//#include <unistd.h> //?
 #include <libgen.h> // basename, dirname
-#include "myap.h"
 /*--------------------------------------------------------------------------*/
 #ifdef HAVE_LIBREADLINE
 static bool use_readline=true;
