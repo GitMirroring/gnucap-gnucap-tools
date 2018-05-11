@@ -27,6 +27,7 @@
 #include <globals.h>
 #include <u_lang.h>
 #include <stack>
+#include <e_subckt.h>
 
 namespace {
 /*--------------------------------------------------------------------------*/
@@ -36,6 +37,7 @@ public:
 	}
 public:
 	void do_it(CS& cmd, CARD_LIST* Scope) { untested();
+		trace1("if", Scope);
 		bool tail=false;
 		if(cmd.umatch("0 ")){ untested();
 			if0(cmd, Scope);
@@ -82,11 +84,31 @@ private:
 		unsigned depth=_nest.size();
 		trace3("cond push ", cmd.fullstring(), allow_else, _nest.size());
 		_nest.push(allow_else);
+
+		BASE_SUBCKT* dummy = dynamic_cast<BASE_SUBCKT*>(device_dispatcher.clone("subckt"));
+
 		for (;;) { untested();
 
 			assert(OPT::language);
-			OPT::language->parse_top_item(cmd, scope);
+
+			trace2("parse...", scope->parent(), scope);
+			cmd.get_line("gnucap->");
+
+
+//			nodes end up in wrong scope.
+//			OPT::language->new__instance(cmd, NULL, scope);
+//
+//			workaround. stuff is now owned by dummy. but should be owned by the
+//			owner of scope...
+			OPT::language->new__instance(cmd, dummy, scope);
+
 			trace1("parsed...", cmd.fullstring());
+
+			// dummy->scope()->params()->set_try_again(scope->params());
+			for (auto p : *(dummy->scope()->params())){ untested();
+				trace2("PARAM", p.first, p.second.string());
+				scope->params()->set(p.first, p.second.string());
+			}
 
 			if(_nest.size()==depth){
 				return; // past endif
@@ -97,6 +119,18 @@ private:
 			}else{
 			}
 		}
+
+//		copy over parameters
+//		dummy->scope->parameters to scope->parameters?
+		assert(dummy->scope());
+		for (auto p : *(dummy->scope()->params())){ untested();
+			trace2("PARAMCP", p.first, p.second.string());
+			unreachable(); // why?!
+//			scope->params()->set(p.first, p.second.string());
+		}
+
+		CARD* xx=dummy;
+		delete xx;
 	}
 private:
 	std::map<std::string, std::string> _defs;

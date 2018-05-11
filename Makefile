@@ -8,6 +8,7 @@ ifneq ($(GNUCAP_CONF),)
     GNUCAP_CPPFLAGS = $(shell $(GNUCAP_CONF) --cppflags) -DADD_VERSION -DPIC
     GNUCAP_CXXFLAGS = $(shell $(GNUCAP_CONF) --cxxflags)
 	 GNUCAP_PKGLIBDIR   = $(shell $(GNUCAP_CONF) --pkglibdir)
+	 GNUCAP_LDFLAGS = $(shell $(GNUCAP_CONF) --ldflags)
 	 GNUCAP_LIBS = $(shell $(GNUCAP_CONF) --libs)
 #	 GNUCAP_PKGLIBS = $(shell $(GNUCAP_CONF) --pkglibs)
 # TODO complete gnucap-conf
@@ -43,7 +44,7 @@ LIBS = ${GNUCAP_LIBS} -lreadline
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -fPIC -shared -c -o $@ $<
 
 gcap: main.o c_include.o c_vpp.o
-	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $+ $(LIBS)
+	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $+ $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =
 
