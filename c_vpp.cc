@@ -241,3 +241,5 @@ public:
 DISPATCHER<CMD>::INSTALL d_ifndef(&command_dispatcher, "`ifndef", &p_ifndef);
 /*--------------------------------------------------------------------------*/
 }
+
+// vim:noet

@@ -77,92 +77,92 @@ CS& CS::operator=(const CS& p)
 #endif
 /*--------------------------------------------------------------------------*/
 struct JMP_BUF{
-	sigjmp_buf p;
+  sigjmp_buf p;
 } env;
 /*--------------------------------------------------------------------------*/
 static void sign_on(void)
 {
-	IO::mstdout <<
-		"Gnucap : The Gnu Circuit Analysis Package\n"
-		"Never trust any version less than 1.0\n"
-		"Copyright 1982-2017, Albert Davis\n"
-		"Gnucap comes with ABSOLUTELY NO WARRANTY\n"
-		"This is free software, and you are welcome\n"
-		"to redistribute it under the terms of \n"
-		"the GNU General Public License, version 3 or later.\n"
-		"See the file \"COPYING\" for details.\n"
-		"main version: " PATCHLEVEL "\n"
-		"core-lib version: " << lib_version() << "\n";
+  IO::mstdout <<
+    "Gnucap : The Gnu Circuit Analysis Package\n"
+    "Never trust any version less than 1.0\n"
+    "Copyright 1982-2017, Albert Davis\n"
+    "Gnucap comes with ABSOLUTELY NO WARRANTY\n"
+    "This is free software, and you are welcome\n"
+    "to redistribute it under the terms of \n"
+    "the GNU General Public License, version 3 or later.\n"
+    "See the file \"COPYING\" for details.\n"
+    "main version: " PATCHLEVEL "\n"
+    "core-lib version: " << lib_version() << "\n";
 }
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 static void prepare_env()
 {
-	static const char* plugpath="PLUGPATH=" GNUCAP_PLUGPATH
-		"\0         (reserved space)                 ";
+  static const char* plugpath="PLUGPATH=" GNUCAP_PLUGPATH
+                              "\0         (reserved space)                 ";
 
-	std::string ldlpath = OS::getenv("LD_LIBRARY_PATH");
-	if (ldlpath != "") {untested();
-		ldlpath += ":";
-	}else{
-	}
-	assert(strlen("PLUGPATH=") == 9);
-	OS::setenv("GNUCAP_PLUGPATH", ldlpath + (plugpath+9), false);
+  std::string ldlpath = OS::getenv("LD_LIBRARY_PATH");
+  if (ldlpath != "") {untested();
+    ldlpath += ":";
+  }else{
+  }
+  assert(strlen("PLUGPATH=") == 9);
+  OS::setenv("GNUCAP_PLUGPATH", ldlpath + (plugpath+9), false);
 }
 /*--------------------------------------------------------------------------*/
 static void read_startup_files(void)
 {
-	{
-		// TODO: look in $HOME/.gnucap/config:/etc/gnucap/config
-		std::string name = findfile(SYSTEMSTARTFILE, SYSTEMSTARTPATH, R_OK);
-		if (name != "") {untested();
-			CMD::command("include " + name, &CARD_LIST::card_list);
-		}else{
-			CMD::command(std::string("load " DEFAULT_PLUGINS), &CARD_LIST::card_list);
-		}
-	}
-	{
-		// TODO: also scan parent directories
-		std::string name = findfile(USERSTARTFILE, USERSTARTPATH, R_OK);
-		if (name != "") {untested();
-			CMD::command("include " + name, &CARD_LIST::card_list);
-		}else{
-		}
-	}
-	//CMD::command("clear", &CARD_LIST::card_list);
-	if (!OPT::language) {
-		OPT::language = language_dispatcher[DEFAULT_LANGUAGE];
+  {
+    // TODO: look in $HOME/.gnucap/config:/etc/gnucap/config
+    std::string name = findfile(SYSTEMSTARTFILE, SYSTEMSTARTPATH, R_OK);
+    if (name != "") {untested();
+      CMD::command("include " + name, &CARD_LIST::card_list);
+    }else{
+      CMD::command(std::string("load " DEFAULT_PLUGINS), &CARD_LIST::card_list);
+    }
+  }
+  {
+    // TODO: also scan parent directories
+    std::string name = findfile(USERSTARTFILE, USERSTARTPATH, R_OK);
+    if (name != "") {untested();
+      CMD::command("include " + name, &CARD_LIST::card_list);
+    }else{
+    }
+  }
+  //CMD::command("clear", &CARD_LIST::card_list);
+  if (!OPT::language) {
+    OPT::language = language_dispatcher[DEFAULT_LANGUAGE];
 
-		for(DISPATCHER<LANGUAGE>::const_iterator
-				i=language_dispatcher.begin(); !OPT::language && i!=language_dispatcher.end(); ++i) {untested();
-			OPT::language = prechecked_cast<LANGUAGE*>(i->second);
-		}
-	}else{untested();
-		// already have a language specified in a startup file
-	}
-	if (OPT::language) {
-		OPT::case_insensitive = OPT::language->case_insensitive();
-		OPT::units            = OPT::language->units();
-	}else{ untested();
-		OPT::case_insensitive = false;
-		OPT::units            = uSI;
-	}
+    for(DISPATCHER<LANGUAGE>::const_iterator i=language_dispatcher.begin();
+        !OPT::language && i!=language_dispatcher.end(); ++i) {untested();
+      OPT::language = prechecked_cast<LANGUAGE*>(i->second);
+    }
+  }else{untested();
+    // already have a language specified in a startup file
+  }
+  if (OPT::language) {
+    OPT::case_insensitive = OPT::language->case_insensitive();
+    OPT::units            = OPT::language->units();
+  }else{ untested();
+    OPT::case_insensitive = false;
+    OPT::units            = uSI;
+  }
 }
 /*--------------------------------------------------------------------------*/
 /* sig_abrt: trap asserts
 */
 extern "C" {
-	static void sig_abrt(SIGNALARGS)
-	{untested();
-		signal(SIGABRT,sig_abrt);
-		static int count = 100;
-		if (--count > 0 && ENV::run_mode != rBATCH) {untested();
-			IO::error << '\n';
-			siglongjmp(env.p,1);
-		}else{untested();
-			exit(1);
-		}
-	}
+  static void sig_abrt(SIGNALARGS)
+  {untested();
+    signal(SIGABRT,sig_abrt);
+    static int count = 100;
+    if (--count > 0 && ENV::run_mode != rBATCH) {untested();
+      IO::error << '\n';
+      siglongjmp(env.p,1);
+    }else{untested();
+      exit(1);
+    }
+  }
 }
 /*--------------------------------------------------------------------------*/
 /* sig_int: what to do on receipt of interrupt signal (SIGINT)
@@ -170,31 +170,31 @@ extern "C" {
  * (actually, control-c trap)
  */
 extern "C" {
-	static void sig_int(SIGNALARGS)
-	{itested();
-		signal(SIGINT,sig_int);
-		if (ENV::run_mode == rBATCH) {untested();
-			exit(1);
-		}else{itested();
-			IO::error << '\n';
-			siglongjmp(env.p,1);
-		}
-	}
+  static void sig_int(SIGNALARGS)
+  {itested();
+    signal(SIGINT,sig_int);
+    if (ENV::run_mode == rBATCH) {untested();
+      exit(1);
+    }else{itested();
+      IO::error << '\n';
+      siglongjmp(env.p,1);
+    }
+  }
 }
 /*--------------------------------------------------------------------------*/
 extern "C" {
-	static void sig_fpe(SIGNALARGS)
-	{untested();
-		signal(SIGFPE,sig_fpe);
-		error(bDANGER, "floating point error\n");
-	}
+  static void sig_fpe(SIGNALARGS)
+  {untested();
+    signal(SIGFPE,sig_fpe);
+    error(bDANGER, "floating point error\n");
+  }
 }
 /*--------------------------------------------------------------------------*/
 static void setup_traps(void)
 {
-	signal(SIGFPE,sig_fpe);
-	signal(SIGINT,sig_int);
-	//signal(SIGABRT,sig_abrt);
+  signal(SIGFPE,sig_fpe);
+  signal(SIGINT,sig_int);
+  //signal(SIGABRT,sig_abrt);
 }
 /*--------------------------------------------------------------------------*/
 static void process_cmd_line(int argc, char * const*argv)
@@ -214,7 +214,7 @@ static void process_cmd_line(int argc, char * const*argv)
           incomplete();
           break;
         case 'c': untested();
-          cmd=CS(CS::_STRING, optarg);
+          cmd = CS(CS::_STRING, optarg);
           CMD::cmdproc(cmd, &CARD_LIST::card_list);
           break;
         case 'v': untested();

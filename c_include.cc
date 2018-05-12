@@ -49,17 +49,17 @@ public:
       trace1("include", file_name);
 
 #if 0
-		if (file_name.c_str()[0]){ untested();
-			if (file_name.c_str()[0] == '$'){ untested();
-				trace1("have dollar", file_name);
-				PARAMETER<std::string> a(file_name.c_str()+1);
-				a.e_val("", Scope);
-				if(!(a=="")){ untested();
-					file_name = a.value();
-				}else{ untested();
-				}
-			}
-		}else{ untested();
+      if (file_name.c_str()[0]){ untested();
+        if (file_name.c_str()[0] == '$'){ untested();
+          trace1("have dollar", file_name);
+          PARAMETER<std::string> a(file_name.c_str()+1);
+          a.e_val("", Scope);
+          if(!(a=="")){ untested();
+            file_name = a.value();
+          }else{ untested();
+          }
+        }
+      }else{ untested();
         trace1("no dollar", file_name);
       }
 #endif
@@ -70,13 +70,13 @@ public:
       char* base = basename(basetmp);
       trace1("chdir", dir);
 
-		std::string full_file_name=findfile(file_name, gnucap_includepath, R_OK);
-		trace3("...", full_file_name, gnucap_includepath, base);
+      std::string full_file_name=findfile(file_name, gnucap_includepath, R_OK);
+      trace3("...", full_file_name, gnucap_includepath, base);
 
       CS file(CS::_INC_FILE, std::string(full_file_name));
       for (;;) { untested();
         trace2(" CMD_INCLUDE::do_it >", file_name , (OPT::language) );
-		  OPT::language->parse_top_item(file, Scope);
+        OPT::language->parse_top_item(file, Scope);
       }
       chdir(dir);
     }catch (Exception_File_Open& e) { itested();
@@ -92,3 +92,4 @@ public:
 DISPATCHER<CMD>::INSTALL d0(&command_dispatcher, "`include|include", &p0);
 /*--------------------------------------------------------------------------*/
 }
+// vim:ts=8:sw=2:et
