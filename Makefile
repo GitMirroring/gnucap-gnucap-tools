@@ -29,7 +29,7 @@ GNUCAP_CPPFLAGS+= -DDEFAULT_LANGUAGE=\"acs\"
 
 GNUCAP_CPPFLAGS+= -DHAVE_LIBREADLINE
 
-MODULES = c_include.so c_vpp.so
+MODULES = c_include.so c_vpp.so c_history.so
 EXECUTABLES = gncp
 CLEANFILES = ${MODULES} ${EXECUTABLES}
 
@@ -43,7 +43,7 @@ LIBS = ${GNUCAP_LIBS} -lreadline
 %.so: %.o
 	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
 
-gncp: main.o c_include.o c_vpp.o
+gncp: c_include.o c_vpp.o c_history.o main.o
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $+ $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =

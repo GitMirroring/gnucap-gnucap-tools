@@ -62,20 +62,6 @@ CS& CS::operator=(const CS& p)
 }
 #endif
 /*--------------------------------------------------------------------------*/
-#if 0
-CS& CS::operator=(const CS& p)
-{untested();
-  assert(&p != this);
-  _name = p._name;
-  _file = p._file;
-  _cmd = p._cmd;
-  _cnt = p._cnt;
-  _ok = p._ok;
-  _length = p._length;
-  return *this;
-}
-#endif
-/*--------------------------------------------------------------------------*/
 struct JMP_BUF{
   sigjmp_buf p;
 } env;
@@ -258,20 +244,12 @@ static void process_cmd_line(int argc, char * const*argv)
 /*--------------------------------------------------------------------------*/
 class MAIN{
 public:
-  explicit MAIN(){
-#ifdef HAVE_LIBREADLINE
+  explicit MAIN(){ untested();
     std::string gh = std::string(getenv("HOME")) + "/.gnucap_history";
-    char str[BUFLEN];
-    std::ifstream file;
-    file.open(gh.c_str());
-    if( file ){
-      while(file.getline(str, BUFLEN)) {
-        add_history(str);
-      }
-    }else{ untested();
-    }
-    file.close();
-#endif
+
+    // TODO: use rc?
+    CMD::command("history < " + gh, NULL);
+    CMD::command("log >> " + gh, NULL);
   }
   ~MAIN(){
     plclose();
@@ -282,14 +260,6 @@ public:
     CMD::command("detach_all", &CARD_LIST::card_list);
     CKT_BASE::_probe_lists = NULL;
     CKT_BASE::_sim = NULL;
-
-    std::string fn=std::string(getenv("HOME")) + "/.gnucap_history";
-    int err=write_history(fn.c_str());
-
-    if(err){ untested();
-      error(bDANGER, "Error writing history %d\n", err);
-    }else{
-    }
   }
 
   int operator()(int argc, char *const*argv);
