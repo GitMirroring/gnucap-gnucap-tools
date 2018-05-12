@@ -85,7 +85,13 @@ private:
 		trace3("cond push ", cmd.fullstring(), allow_else, _nest.size());
 		_nest.push(allow_else);
 
-		BASE_SUBCKT* dummy = dynamic_cast<BASE_SUBCKT*>(device_dispatcher.clone("subckt"));
+		BASE_SUBCKT* dummy=NULL;
+		if(scope!=&CARD_LIST::card_list){
+			trace0("not toplevel, need dummy");
+			dummy = dynamic_cast<BASE_SUBCKT*>(device_dispatcher.clone("subckt"));
+		}else{
+			trace0("no dummy");
+		}
 
 		for (;;) {
 
@@ -105,9 +111,12 @@ private:
 			trace1("parsed...", cmd.fullstring());
 
 			// dummy->scope()->params()->set_try_again(scope->params());
-			for (auto p : *(dummy->scope()->params())){
-				trace2("PARAM", p.first, p.second.string());
-				scope->params()->set(p.first, p.second.string());
+			if(dummy){
+				for (auto p : *(dummy->scope()->params())){
+					trace2("PARAM", p.first, p.second.string());
+					scope->params()->set(p.first, p.second.string());
+				}
+			}else{
 			}
 
 			if(_nest.size()==depth){
@@ -122,15 +131,18 @@ private:
 
 //		copy over parameters
 //		dummy->scope->parameters to scope->parameters?
-		assert(dummy->scope());
-		for (auto p : *(dummy->scope()->params())){ untested();
-			trace2("PARAMCP", p.first, p.second.string());
-			unreachable(); // why?!
-//			scope->params()->set(p.first, p.second.string());
-		}
+		if(dummy){ untested();
+			assert(dummy->scope());
+			for (auto p : *(dummy->scope()->params())){ untested();
+				trace2("PARAMCP", p.first, p.second.string());
+				unreachable(); // why?!
+				//			scope->params()->set(p.first, p.second.string());
+			}
 
-		CARD* xx=dummy;
-		delete xx;
+			CARD* xx=dummy;
+			delete xx;
+		}else{ untested();
+		}
 	}
 private:
 	std::map<std::string, std::string> _defs;

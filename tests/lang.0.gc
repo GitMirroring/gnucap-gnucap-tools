@@ -1,0 +1,23 @@
+
+verilog
+
+`if 1
+
+spice
+.options noinsensitive
+.subckt AAA 1 2
+V1 1 2 1
+.ends
+.verilog
+
+`endif
+
+AAA #() a(1 0);
+
+spice
+.options noinsensitive
+
+.print dc v(nodes)
+.dc
+
+.end

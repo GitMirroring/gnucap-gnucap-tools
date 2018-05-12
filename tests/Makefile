@@ -5,6 +5,7 @@ TESTS = \
 	c_if.0.gc \
 	c_if.1.gc \
 	c_if.2.gc \
+	lang.0.gc \
 	sckt.0.gc \
 	sckt.1.gc \
 	sckt.2.gc
