@@ -1,24 +1,28 @@
-gcap. an alternative/experimental main with stuff I find useful
+gncp an alternative/experimental main with stuff I find useful
 
 == like gnucap main executable plus
 
 - readline persistent history
-- -v switch ("verilog mode")
-- make relative includes work
-- GNUCAP_INCLUDEPATH environment
-- -I, "append to includepath"
-- `(un)define, `if(n)def etc.
-- -D, -U (un)define macros
+- make transitive relative includes work
+- GNUCAP_INCLUDEPATH environment controls `include
+- (partial) verilog preprocessing, `if(n)def etc.
+
+- additional options for gncp
+   -v file.v          # process verilog file
+   -DXXX, -UXXX       # "`define XXX", "`undef XXX"
+   -I/path/to/stuff   # append to `include path
+
+== plugins
+
+some functionality is provided as plugins.
+
+$ gnucap -a gncp/c_include.so       # provides `include command
+$ gnucap -a gncp/tab_completion.so  # enables tab_completion
+(etc.)
 
 == installation
 
 $ make install
-
-== examples
-
-$ gcap                    # interactive shell
-$ gcap -v file.c          # process verilog file
-$ gcap -I/path/to/stuff   # append to `include path
 
 == TODO/WIP
 
@@ -26,11 +30,12 @@ $ gcap -I/path/to/stuff   # append to `include path
 - load plugins instead of linking
 - per directory rc
 - config.h (cleanup build)
-- automated tests
 - undef-all/reset command (hook into clear)
 - verilog `constant expansion
 - exit codes (fix exception handling)
 
 == BUGS/LIMITATIONS
 
-verilog `directives are context sensitive.
+- something is wrong with nets in conditional blocks.
+- preprocessor conditionals need to align to scopes.
+- tab completion needs work.

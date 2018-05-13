@@ -1,0 +1,1 @@
+resistor #() sub (.p(1),.n(2));

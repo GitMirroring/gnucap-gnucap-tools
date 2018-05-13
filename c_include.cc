@@ -72,13 +72,13 @@ public:
 
       std::string full_file_name=findfile(file_name, gnucap_includepath, R_OK);
       trace3("...", full_file_name, gnucap_includepath, base);
+      chdir(dir);
 
-      CS file(CS::_INC_FILE, std::string(full_file_name));
+      CS file(CS::_INC_FILE, std::string(base));
       for (;;) { untested();
         trace2(" CMD_INCLUDE::do_it >", file_name , (OPT::language) );
         OPT::language->parse_top_item(file, Scope);
       }
-      chdir(dir);
     }catch (Exception_File_Open& e) { itested();
       cmd.warn(bDANGER, here, e.message() + '\n');
     }catch (Exception_End_Of_Input& e) { itested();
@@ -89,7 +89,7 @@ public:
     chdir(cwd);
   }
 } p0;
-DISPATCHER<CMD>::INSTALL d0(&command_dispatcher, "`include|include", &p0);
+DISPATCHER<CMD>::INSTALL d0(&command_dispatcher, "`include", &p0);
 /*--------------------------------------------------------------------------*/
 }
 // vim:ts=8:sw=2:et

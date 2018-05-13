@@ -1,0 +1,6 @@
+verilog
+
+`include lib/test.v
+
+list
+end

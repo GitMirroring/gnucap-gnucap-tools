@@ -29,7 +29,12 @@ GNUCAP_CPPFLAGS+= -DDEFAULT_LANGUAGE=\"acs\"
 
 GNUCAP_CPPFLAGS+= -DHAVE_LIBREADLINE
 
-MODULES = c_include.so c_vpp.so c_history.so
+MODULES = \
+	c_include.so \
+	c_vpp.so \
+	c_history.so \
+	tab_completion.so
+
 EXECUTABLES = gncp
 CLEANFILES = ${MODULES} ${EXECUTABLES}
 
@@ -43,14 +48,15 @@ LIBS = ${GNUCAP_LIBS} -lreadline
 %.so: %.o
 	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
 
-gncp: c_include.o c_vpp.o c_history.o main.o
+# BUG: linking statically.
+gncp: c_include.o c_vpp.o c_history.o main.o tab_completion.o
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $+ $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =
 
 install: $(EXECUTABLES) $(MODULES) $(EXAMPLES) README
-	-install -d $(DESTDIR)$(GNUCAP_PKGLIBDIR)
-	install $(MODULES) $(DESTDIR)$(GNUCAP_PKGLIBDIR)
+	-install -d $(DESTDIR)$(GNUCAP_PKGLIBDIR)/gncp
+	install $(MODULES) $(DESTDIR)$(GNUCAP_PKGLIBDIR)/gncp
 
 	-install -d $(DESTDIR)$(GNUCAP_PREFIX)/bin
 	install $(EXECUTABLES) $(DESTDIR)$(GNUCAP_PREFIX)/bin
