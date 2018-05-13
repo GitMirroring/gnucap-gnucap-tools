@@ -20,6 +20,6 @@ ${OUTS}: %.out: %
 	${GCENV} ${GNUCAP} $< | sed -e '1,/^default\ plugins/d' > $@
 
 ${LOGS}: %.log: %.out %.ref
-	diff $*.out $*.ref > $@
+	diff -rup $*.out $*.ref > $@
 
 .PHONY: ${OUTS}

@@ -1,9 +1,8 @@
 
 verilog
 
-module a(ccc,c);
+module a(ccc, cc, c);
 
-resistor #(.r(1)) r(cc,ccc);
 parameter p=0
 parameter q=3.1415
 
@@ -11,25 +10,26 @@ parameter q=3.1415
 parameter p=3
 `endif
 
+vcvs #(.gain(p)) ss2(ccc 0 c 0);
+
 `if 1
 vcvs #(.gain(p)) ss(cc 0 c 0);
 `endif
 
-vcvs #(.gain(p+3)) ss2(ccc 0 c 0);
 
 endmodule
 
 
-a #() x(2 1);
-a #(.p(2)) x(3 1);
+a #() x(1a 1b 1);
+a #(.p(2)) x2(2a 2b 1);
 
 list
 
 spice
 .options noinsensitive
 
-V1 1 0 pulse iv=0 pv=1 rise=1
-.print tran v(nodes)
-.tran 1
+V1 1 0 1
+.print dc v(nodes) vin(x2.s*)
+.dc
 
 .end

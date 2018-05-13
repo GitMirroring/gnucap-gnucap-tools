@@ -20,8 +20,8 @@ list
 spice
 .options noinsensitive
 
-V1 1 0 pulse iv=0 pv=1 rise=1
-.print tran v(nodes)
-.tran 1
+V1 1 0 dc 1
+.print dc v(nodes)
+.dc
 
 .end

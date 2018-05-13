@@ -49,7 +49,7 @@ LIBS = ${GNUCAP_LIBS} -lreadline
 	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
 
 # BUG: linking statically.
-gncp: c_include.o c_vpp.o c_history.o main.o tab_completion.o
+gncp: ${MODULES:%.so=%.o} main.o
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $+ $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =
