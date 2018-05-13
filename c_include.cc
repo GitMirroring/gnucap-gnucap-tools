@@ -35,7 +35,7 @@ namespace {
 class CMD_INCLUDE : public CMD {
 public:
   void do_it(CS& cmd, CARD_LIST* Scope)
-  { untested();
+  {
     trace0("CMD_INCLUDE::do_it");
     unsigned here = cmd.cursor();
     char* dirtmp=NULL;
@@ -43,7 +43,7 @@ public:
     char buf[PATH_MAX];
     char* cwd;
     cwd = getcwd(buf, PATH_MAX);
-    try { untested();
+    try {
       std::string file_name;
       cmd >> file_name;
       trace1("include", file_name);
@@ -75,7 +75,7 @@ public:
       chdir(dir);
 
       CS file(CS::_INC_FILE, std::string(base));
-      for (;;) { untested();
+      for (;;) {
         trace2(" CMD_INCLUDE::do_it >", file_name , (OPT::language) );
         OPT::language->parse_top_item(file, Scope);
       }

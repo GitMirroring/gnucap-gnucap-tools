@@ -34,8 +34,8 @@ namespace{
 /*--------------------------------------------------------------------------*/
 class CMD_HIST : public CMD {
 public:
-	void do_it(CS& cmd, CARD_LIST*) { untested();
-		if (cmd.umatch("<")) {untested();
+	void do_it(CS& cmd, CARD_LIST*) {
+		if (cmd.umatch("<")) {
 			if(use_readline){
 				std::string fn;
 				cmd >> fn;
@@ -51,7 +51,7 @@ public:
 				}else{ untested();
 				}
 				file.close();
-			}else{
+			}else{ untested();
 				error(bWARNING, "there is no readline history\n");
 			}
 
