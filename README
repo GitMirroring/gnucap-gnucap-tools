@@ -20,16 +20,28 @@ $ gnucap -a gncp/c_include.so       # provides `include command
 $ gnucap -a gncp/tab_completion.so  # enables tab_completion
 (etc.)
 
+== custom executables
+
+load $sysconfdir/basename(argv[0]).rc upon start
+take GNUCAP_SYSCONFDIR from environment, if specified.
+
+now its possible to have local custom installations.
+$ export GNUCAP_SYSCONFDIR=$HOME/.gnucap:/etc    # put in ~/.profile?
+$ echo stuff > $HOME/.gnucap/foocap.rc           # configure something
+$ ln -s  /usr/bin/gncp $HOME/.bin/foocap         # or wherever it is.
+$ foocap                                         # reads stuff
+your-own-flavour> ...
+
 == installation
 
 $ make install
 
 == TODO/WIP
 
+- need a sensible package name
 - more test coverage
 - -b is still missing (and other slight deviations)
 - per directory rc
-- config.h (cleanup build)
 - undef-all/reset command (hook into clear)
 - verilog `constant expansion
 - exit codes (fix exception handling)

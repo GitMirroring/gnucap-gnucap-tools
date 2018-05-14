@@ -77,8 +77,8 @@ public:
       dirtmp = strdup(file_name.c_str());
       basetmp = strdup(file_name.c_str());
 
-      char* dir = dirname(dirtmp);
-      char* base = basename(basetmp);
+      char* dir=dirname(dirtmp);
+      char* base=basename(basetmp);
       trace1("chdir", dir);
 
       std::string full_file_name=findfile(file_name, gnucap_includepath, R_OK);

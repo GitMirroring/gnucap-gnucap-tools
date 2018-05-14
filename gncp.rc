@@ -1,0 +1,16 @@
+* this is what upstream gnucap does by default
+attach gnucap-default-plugins.so
+
+* this is gncp specific. see README
+attach gncp/c_uninst.so
+uninstall lang verilog
+uninstall command paramset
+uninstall command verilog
+uninstall command module
+uninstall command macromodule
+unload gncp/c_uninst.so
+
+attach gncp/tab_completion.so
+attach gncp/c_include.so
+attach gncp/c_history.so
+attach gncp/c_vpp.so

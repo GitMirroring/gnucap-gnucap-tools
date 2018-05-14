@@ -1,5 +1,6 @@
 GNUCAP = ../gncp
-GCENV = GNUCAP_PLUGPATH=.:$(shell gnucap-conf --pkglibdir)
+GCENV = GNUCAP_PLUGPATH=.:$(shell gnucap-conf --pkglibdir) \
+        GNUCAP_SYSCONFDIR=..
 
 TESTS = \
 	c_if.0.gc \
