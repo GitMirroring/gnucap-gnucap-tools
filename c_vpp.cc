@@ -34,69 +34,69 @@ namespace {
 /*--------------------------------------------------------------------------*/
 class CMD_VPP_IF : public CMD {
 public:
-	CMD_VPP_IF() : CMD(){ untested();
+	CMD_VPP_IF() : CMD(){
 	}
 public:
-	void do_it(CS& cmd, CARD_LIST* Scope) { untested();
+	void do_it(CS& cmd, CARD_LIST* Scope) {
 		trace1("if", Scope);
-		if(cmd.umatch("0 ")){ untested();
+		if(cmd.umatch("0 ")){
 			if0(cmd, Scope);
-		}else if(cmd.umatch("1 ")){ untested();
+		}else if(cmd.umatch("1 ")){
 			if1(cmd, Scope);
 		}else{ untested();
 			incomplete();
 		}
 	}
 public:
-	void if0(CS& cmd, CARD_LIST* Scope){ untested();
-		if(find_else(cmd)){ untested();
+	void if0(CS& cmd, CARD_LIST* Scope){
+		if(find_else(cmd)){
 			cond_block(cmd, Scope, false);
 		}else{ untested();
 		}
 	}
-	void if1(CS& cmd, CARD_LIST* Scope){ untested();
+	void if1(CS& cmd, CARD_LIST* Scope){
 		cond_block(cmd, Scope, true);
 	}
 private:
-	void find_endif(CS& cmd){ untested();
-		for (;;) { untested();
+	void find_endif(CS& cmd){
+		for (;;) {
 			cmd.get_line("verilog-skip>");
 			trace1("find_endif", cmd.fullstring());
 			if (cmd >> "`else ") { untested();
 				cmd.warn(bDANGER, 0, "unmatched else");
-			}else if (cmd >> "`endif "){ untested();
+			}else if (cmd >> "`endif "){
 				return;
 			}
 		}
 	}
-	bool find_else(CS& cmd){ untested();
-		for (;;) { untested();
+	bool find_else(CS& cmd){
+		for (;;) {
 			cmd.get_line("verilog-skip>");
 			trace1("cond", cmd.fullstring());
-			if (cmd >> "`else ") { untested();
+			if (cmd >> "`else ") {
 				return true;
 			}else if (cmd >> "`endif "){ untested();
 				return false;
 			}
 		}
 	}
-	void cond_block(CS& cmd, CARD_LIST* scope, bool allow_else){ untested();
+	void cond_block(CS& cmd, CARD_LIST* scope, bool allow_else){
 		unsigned depth=_nest.size();
 		trace3("cond push ", cmd.fullstring(), allow_else, _nest.size());
 		_nest.push(allow_else);
 
 		BASE_SUBCKT* dummy=NULL;
-		if(scope!=&CARD_LIST::card_list){ untested();
+		if(scope!=&CARD_LIST::card_list){
 			assert(!owner_hack.empty());
 			trace1("not toplevel, need dummy", scope->parent());
 			dummy = prechecked_cast<BASE_SUBCKT*>(owner_hack.top()); // new CONDITIONAL(scope);
 			assert(dummy);
 //			dummy->scope()->params()->set_try_again(scope->params());
-		}else{ untested();
+		}else{
 			trace0("no dummy");
 		}
 
-		for (;;) { untested();
+		for (;;) {
 			assert(OPT::language);
 			cmd.get_line("gnucap->");
 
@@ -116,22 +116,22 @@ private:
 
 			trace1("parsed...", cmd.fullstring());
 
-			if(_nest.size()==depth){ untested();
+			if(_nest.size()==depth){
 				// past endif
 				break;
-			}else if(_nest.top()==0){ untested();
+			}else if(_nest.top()==0){
 				// disabled branch
 				find_endif(cmd);
 				_nest.pop();
 				break;
-			}else{ untested();
+			}else{
 			}
 		}
 
-		if(dummy){ untested();
+		if(dummy){
 			CARD* xx=dummy;
 		//	delete xx;
-		}else{ untested();
+		}else{
 		}
 	}
 private:
@@ -143,15 +143,15 @@ DISPATCHER<CMD>::INSTALL d0(&command_dispatcher, "`if", &p_if);
 /*--------------------------------------------------------------------------*/
 class CMD_VPP_ELSE : public CMD {
 public:
-	CMD_VPP_ELSE() : CMD(){ untested();
+	CMD_VPP_ELSE() : CMD(){
 	}
 public:
-	void do_it(CS& cmd, CARD_LIST* Scope) { untested();
-		if(!p_if._nest.size()){ untested();
+	void do_it(CS& cmd, CARD_LIST* Scope) {
+		if(!p_if._nest.size()){
 			cmd.warn(bDANGER, 0, "bogus else");
 		}else if(!p_if._nest.top()){ untested();
 			cmd.warn(bDANGER, 0, "no else allowed here");
-		}else{ untested();
+		}else{
 			p_if._nest.top()=false;
 		}
 	}
@@ -160,11 +160,11 @@ DISPATCHER<CMD>::INSTALL d_else(&command_dispatcher, "`else", &p_else);
 /*--------------------------------------------------------------------------*/
 class CMD_VPP_ENDIF : public CMD {
 public:
-	void do_it(CS& cmd, CARD_LIST* Scope) { untested();
+	void do_it(CS& cmd, CARD_LIST* Scope) {
 		trace2("endif", cmd.fullstring(), p_if._nest.size());
-		if(p_if._nest.size()){ untested();
+		if(p_if._nest.size()){
 			p_if._nest.pop();
-		}else{ untested();
+		}else{
 			cmd.warn(bDANGER, 0, "unmatched endif");
 		}
 	}
@@ -174,13 +174,13 @@ DISPATCHER<CMD>::INSTALL d_endif(&command_dispatcher, "`endif", &p_endif);
 class CMD_VPP_DEFINE : public CMD {
 public:
 	void do_it(CS& cmd, CARD_LIST* Scope)
-	{ untested();
+	{
 		std::string what;
 		cmd >> what;
 		trace2("def", cmd.fullstring(), what);
 		_defs[what];
 	}
-	bool defined(std::string const& what) const{ untested();
+	bool defined(std::string const& what) const{
 		bool v=_defs.find(what)!=_defs.end();
 		trace2("defined", what, v);
 		return v;
@@ -211,14 +211,14 @@ DISPATCHER<CMD>::INSTALL d_undef(&command_dispatcher, "`undef", &p_undef);
 /*--------------------------------------------------------------------------*/
 class CMD_VPP_IFDEF : public CMD {
 public:
-	CMD_VPP_IFDEF() : CMD(){ untested();
+	CMD_VPP_IFDEF() : CMD(){
 	}
 public:
 	void do_it(CS& cmd, CARD_LIST* Scope)
-	{ untested();
+	{
 		std::string what;
 		cmd >> what;
-		if (p_define.defined(what)){ untested();
+		if (p_define.defined(what)){
 			p_if.if1(cmd, Scope);
 		}else{ untested();
 			p_if.if0(cmd, Scope);

@@ -95,7 +95,7 @@ DISPATCHER<LANGUAGE>::INSTALL
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 static void parse_type(CS& cmd, CARD* x)
-{ untested();
+{
   assert(x);
   std::string new_type;
   cmd >> new_type;
@@ -119,24 +119,24 @@ static void parse_args_paramset(CS& cmd, MODEL_CARD* x)
 }
 /*--------------------------------------------------------------------------*/
 static void parse_args_instance(CS& cmd, CARD* x)
-{ untested();
+{
   assert(x);
 
-  if (cmd >> "#(") { untested();
-    if (cmd.match1('.')) { untested();
+  if (cmd >> "#(") {
+    if (cmd.match1('.')) {
       // by name
-      while (cmd >> '.') { untested();
+      while (cmd >> '.') {
 	unsigned here = cmd.cursor();
 	std::string name  = cmd.ctos("(", "", "");
 	std::string value = cmd.ctos(",)", "(", ")");
 	cmd >> ',';
-	try{ untested();
+	try{
 	  x->set_param_by_name(name, value);
 	}catch (Exception_No_Match&) {untested();
 	  cmd.warn(bDANGER, here, x->long_label() + ": bad parameter " + name + " ignored");
 	}
       }
-    }else{ untested();
+    }else{
       // by order
       int index = 1;
       while (cmd.is_alnum() || cmd.match1("+-.")) { untested();
@@ -150,13 +150,13 @@ static void parse_args_instance(CS& cmd, CARD* x)
       }
     }
     cmd >> ')';
-  }else{untested();
+  }else{
     // no args
   }
 }
 /*--------------------------------------------------------------------------*/
 static void parse_label(CS& cmd, CARD* x)
-{ untested();
+{
   assert(x);
   std::string my_name;
   cmd >> my_name;
@@ -164,16 +164,16 @@ static void parse_label(CS& cmd, CARD* x)
 }
 /*--------------------------------------------------------------------------*/
 static void parse_ports(CS& cmd, COMPONENT* x)
-{ untested();
+{
   assert(x);
 
-  if (cmd >> '(') { untested();
-    if (cmd.is_alnum()) { untested();
+  if (cmd >> '(') {
+    if (cmd.is_alnum()) {
       // by order
       int index = 0;
-      while (cmd.is_alnum()) { untested();
+      while (cmd.is_alnum()) {
 	unsigned here = cmd.cursor();
-	try{ untested();
+	try{
 	  std::string value;
 	  cmd >> value;
 	  x->set_port_by_index(index++, value);
@@ -186,7 +186,7 @@ static void parse_ports(CS& cmd, COMPONENT* x)
 	for (int iii = index;  iii < x->min_nodes();  ++iii) { untested();
 	  x->set_port_to_ground(iii);
 	}
-      }else{ untested();
+      }else{
       }
     }else{ untested();
       // by name
@@ -209,14 +209,14 @@ static void parse_ports(CS& cmd, COMPONENT* x)
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 DEV_COMMENT* LANG_VERILOG::parse_comment(CS& cmd, DEV_COMMENT* x)
-{untested();
+{
   assert(x);
   x->set(cmd.fullstring());
   return x;
 }
 /*--------------------------------------------------------------------------*/
 DEV_DOT* LANG_VERILOG::parse_command(CS& cmd, DEV_DOT* x)
-{ untested();
+{
   assert(x);
   // x has an owner. it gets lost here.
   x->set(cmd.fullstring());
@@ -228,12 +228,12 @@ DEV_DOT* LANG_VERILOG::parse_command(CS& cmd, DEV_DOT* x)
   // if cmd is a `preprocessor directive, then x->owner will be useful...
 
   cmd.reset();
-  if(cmd.peek()=='`'){ untested();
+  if(cmd.peek()=='`'){
     trace0("PUSH");
     owner_hack.push(x->owner());
     CMD::cmdproc(cmd, scope);
     owner_hack.pop();
-  }else{ untested();
+  }else{
     CMD::cmdproc(cmd, scope);
   }
 
@@ -279,7 +279,7 @@ MODEL_CARD* LANG_VERILOG::parse_paramset(CS& cmd, MODEL_CARD* x)
 //BUG// strictly one device per line
 
 BASE_SUBCKT* LANG_VERILOG::parse_module(CS& cmd, BASE_SUBCKT* x)
-{ untested();
+{
   assert(x);
 
   // header
@@ -290,12 +290,12 @@ BASE_SUBCKT* LANG_VERILOG::parse_module(CS& cmd, BASE_SUBCKT* x)
   cmd >> ';';
 
   // body
-  for (;;) { untested();
+  for (;;) {
     cmd.get_line("verilog-module>");
 
-    if (cmd >> "endmodule ") { untested();
+    if (cmd >> "endmodule ") {
       break;
-    }else{ untested();
+    }else{
       new__instance(cmd, x, x->subckt());
     }
   }
@@ -303,7 +303,7 @@ BASE_SUBCKT* LANG_VERILOG::parse_module(CS& cmd, BASE_SUBCKT* x)
 }
 /*--------------------------------------------------------------------------*/
 COMPONENT* LANG_VERILOG::parse_instance(CS& cmd, COMPONENT* x)
-{ untested();
+{
   assert(x);
   cmd.reset();
   parse_type(cmd, x);
@@ -316,13 +316,13 @@ COMPONENT* LANG_VERILOG::parse_instance(CS& cmd, COMPONENT* x)
 }
 /*--------------------------------------------------------------------------*/
 std::string LANG_VERILOG::find_type_in_string(CS& cmd)
-{ untested();
+{
   unsigned here = cmd.cursor();
   std::string type;
-  if ((cmd >> "//")) {untested();
+  if ((cmd >> "//")) {
     assert(here == 0);
     type = "dev_comment";
-  }else{ untested();
+  }else{
     cmd >> type;
   }
   cmd.reset(here);
@@ -330,7 +330,7 @@ std::string LANG_VERILOG::find_type_in_string(CS& cmd)
 }
 /*--------------------------------------------------------------------------*/
 void LANG_VERILOG::parse_top_item(CS& cmd, CARD_LIST* Scope)
-{ untested();
+{
   cmd.get_line("gnucap-verilog>");
   new__instance(cmd, NULL, Scope);
 }
@@ -353,20 +353,20 @@ void LANG_VERILOG::print_args(OMSTREAM& o, const MODEL_CARD* x)
 }
 /*--------------------------------------------------------------------------*/
 void LANG_VERILOG::print_args(OMSTREAM& o, const COMPONENT* x)
-{ untested();
+{
   assert(x);
   o << " #(";
   if (x->use_obsolete_callback_print()) { untested();
     arg_count = 0;
     x->print_args_obsolete_callback(o, this);  //BUG//callback//
     arg_count = INACTIVE;
-  }else{ untested();
+  }else{
     std::string sep = ".";
-    for (int ii = x->param_count() - 1;  ii >= 0;  --ii) { untested();
-      if (x->param_is_printable(ii)) { untested();
+    for (int ii = x->param_count() - 1;  ii >= 0;  --ii) {
+      if (x->param_is_printable(ii)) {
 	o << sep << x->param_name(ii) << "(" << x->param_value(ii) << ")";
 	sep = ",.";
-      }else{ untested();
+      }else{
       }
     }
   }
@@ -374,25 +374,25 @@ void LANG_VERILOG::print_args(OMSTREAM& o, const COMPONENT* x)
 }
 /*--------------------------------------------------------------------------*/
 static void print_type(OMSTREAM& o, const COMPONENT* x)
-{ untested();
+{
   assert(x);
   o << x->dev_type();
 }
 /*--------------------------------------------------------------------------*/
 static void print_label(OMSTREAM& o, const COMPONENT* x)
-{ untested();
+{
   assert(x);
   o << x->short_label();
 }
 /*--------------------------------------------------------------------------*/
 static void print_ports_long(OMSTREAM& o, const COMPONENT* x)
-{ untested();
+{
   // print in long form ...    .name(value)
   assert(x);
 
   o << " (";
   std::string sep = ".";
-  for (int ii = 0;  x->port_exists(ii);  ++ii) { untested();
+  for (int ii = 0;  x->port_exists(ii);  ++ii) {
     o << sep << x->port_name(ii) << '(' << x->port_value(ii) << ')';
     sep = ",.";
   }
@@ -404,13 +404,13 @@ static void print_ports_long(OMSTREAM& o, const COMPONENT* x)
 }
 /*--------------------------------------------------------------------------*/
 static void print_ports_short(OMSTREAM& o, const COMPONENT* x)
-{ untested();
+{
   // print in short form ...   value only
   assert(x);
 
   o << " (";
   std::string sep = "";
-  for (int ii = 0;  x->port_exists(ii);  ++ii) { untested();
+  for (int ii = 0;  x->port_exists(ii);  ++ii) {
     o << sep << x->port_value(ii);
     sep = ",";
   }
@@ -434,7 +434,7 @@ void LANG_VERILOG::print_paramset(OMSTREAM& o, const MODEL_CARD* x)
 }
 /*--------------------------------------------------------------------------*/
 void LANG_VERILOG::print_module(OMSTREAM& o, const BASE_SUBCKT* x)
-{ untested();
+{
   assert(x);
   assert(x->subckt());
 
@@ -443,7 +443,7 @@ void LANG_VERILOG::print_module(OMSTREAM& o, const BASE_SUBCKT* x)
   o << ";\n";
   
   for (CARD_LIST::const_iterator 
-	 ci = x->subckt()->begin(); ci != x->subckt()->end(); ++ci) { untested();
+	 ci = x->subckt()->begin(); ci != x->subckt()->end(); ++ci) {
     print_item(o, *ci);
   }
   
@@ -451,7 +451,7 @@ void LANG_VERILOG::print_module(OMSTREAM& o, const BASE_SUBCKT* x)
 }
 /*--------------------------------------------------------------------------*/
 void LANG_VERILOG::print_instance(OMSTREAM& o, const COMPONENT* x)
-{ untested();
+{
   print_type(o, x);
   print_args(o, x);
   print_label(o, x);
@@ -460,11 +460,11 @@ void LANG_VERILOG::print_instance(OMSTREAM& o, const COMPONENT* x)
 }
 /*--------------------------------------------------------------------------*/
 void LANG_VERILOG::print_comment(OMSTREAM& o, const DEV_COMMENT* x)
-{untested();
+{
   assert(x);
   if ((x->comment().compare(0, 2, "//")) != 0) {untested();
     o << "//";
-  }else{untested();
+  }else{
   }
   o << x->comment() << '\n';
 }
@@ -506,7 +506,7 @@ DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "paramset", &p1);
 /*--------------------------------------------------------------------------*/
 class CMD_MODULE : public CMD {
   void do_it(CS& cmd, CARD_LIST* Scope)
-  { untested();
+  {
     BASE_SUBCKT* new_module = dynamic_cast<BASE_SUBCKT*>(device_dispatcher.clone("subckt"));
     assert(new_module);
     assert(!new_module->owner());
@@ -522,7 +522,7 @@ DISPATCHER<CMD>::INSTALL d2(&command_dispatcher, "module|macromodule", &p2);
 class CMD_VERILOG : public CMD {
 public:
   void do_it(CS&, CARD_LIST* Scope)
-  {untested();
+  {
     command("options lang=verilog", Scope);
   }
 } p8;
