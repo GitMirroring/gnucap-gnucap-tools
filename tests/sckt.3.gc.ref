@@ -1,0 +1,10 @@
+module main (a,b);
+module sub (a,b);
+resistor #(.r(1)) r (.p(a),.n(b));
+endmodule // sub
+
+sub #() s1 (.a(a),.b(b));
+endmodule // main
+
+#           i(v1)     
+ 0.        -0.99999   

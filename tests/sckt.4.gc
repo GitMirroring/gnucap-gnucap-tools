@@ -1,0 +1,22 @@
+
+verilog
+
+module sub(a b);
+	resistor #(.r(1)) r(a b);
+endmodule
+
+module main(a b);
+`if 1
+sub #() s1(a b)
+`endif
+endmodule
+
+list
+
+main #() s1(1 0)
+vsource #(.dc(1)) v1(1 0);
+
+print dc i(v1)
+dc
+
+end

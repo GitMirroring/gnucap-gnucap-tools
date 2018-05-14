@@ -32,6 +32,17 @@ std::string gnucap_includepath=".";
 
 namespace {
 /*--------------------------------------------------------------------------*/
+class CMD_AI : public CMD {
+public:
+  void do_it(CS& cmd, CARD_LIST* Scope)
+  {
+    std::string optarg;
+    cmd >> optarg;
+    trace1("CMD_AI::do_it", optarg);
+    gnucap_includepath += std::string(":") + optarg;
+  }
+};
+/*--------------------------------------------------------------------------*/
 class CMD_INCLUDE : public CMD {
 public:
   void do_it(CS& cmd, CARD_LIST* Scope)

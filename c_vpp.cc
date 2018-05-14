@@ -22,7 +22,6 @@
  * non-sophisticated verilog preprocessor stub
  * `define, `ifdef, `ifndef, constants only. enough for include guards.
  */
-#include "e_card.h" // vile hack. make _subckt public.
 #include <c_comand.h>
 #include <ap.h>
 #include <globals.h>
@@ -30,45 +29,8 @@
 #include <stack>
 #include <e_subckt.h>
 
+extern std::stack<CARD*> owner_hack;
 namespace {
-/*--------------------------------------------------------------------------*/
-class CONDITIONAL : public BASE_SUBCKT {
-public: // construct
-	CONDITIONAL(CARD_LIST* scope)
-		: BASE_SUBCKT(), _scope(scope)
-	{ untested();
-		set_owner(NULL);
-		_subckt = scope;
-	}
-	~CONDITIONAL(){ untested();
-		_subckt = NULL;
-	}
-private:
-  CARD* clone()const{ untested();
-	  unreachable();
-	  return NULL;
-  }
-  std::string value_name()const { untested();
-	  unreachable();
-	  return "";
-  }
-  std::string port_name(int i)const{ untested();
-	  unreachable();
-	  return "dunno";
-  }
-  bool print_type_in_spice()const { return false; }
-public:
-	CARD_LIST* scope(){ untested();
-		assert(_scope);
-		return _scope;
-	}
-	CARD_LIST const* scope() const{ untested();
-		assert(_scope);
-		return _scope;
-	}
-private:
-	CARD_LIST* _scope;
-};
 /*--------------------------------------------------------------------------*/
 class CMD_VPP_IF : public CMD {
 public:
@@ -125,8 +87,10 @@ private:
 
 		BASE_SUBCKT* dummy=NULL;
 		if(scope!=&CARD_LIST::card_list){ untested();
+			assert(!owner_hack.empty());
 			trace1("not toplevel, need dummy", scope->parent());
-			dummy = new CONDITIONAL(scope);
+			dummy = prechecked_cast<BASE_SUBCKT*>(owner_hack.top()); // new CONDITIONAL(scope);
+			assert(dummy);
 //			dummy->scope()->params()->set_try_again(scope->params());
 		}else{ untested();
 			trace0("no dummy");
@@ -145,6 +109,11 @@ private:
 			trace2("parsing nested...", cmd.fullstring(), dummy);
 			OPT::language->new__instance(cmd, dummy, scope);
 
+			// actually want
+			// OPT::language->new__instance(cmd, ctx, scope);
+			// and ctx has been recorded e.g. in 
+			// LANG_VERILOG::parse_command
+
 			trace1("parsed...", cmd.fullstring());
 
 			if(_nest.size()==depth){ untested();
@@ -161,7 +130,7 @@ private:
 
 		if(dummy){ untested();
 			CARD* xx=dummy;
-			delete xx;
+		//	delete xx;
 		}else{ untested();
 		}
 	}

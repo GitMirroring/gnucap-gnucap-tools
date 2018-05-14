@@ -26,8 +26,8 @@ $ make install
 
 == TODO/WIP
 
+- more test coverage
 - -b is still missing (and other slight deviations)
-- load plugins instead of linking
 - per directory rc
 - config.h (cleanup build)
 - undef-all/reset command (hook into clear)
@@ -36,6 +36,5 @@ $ make install
 
 == BUGS/LIMITATIONS
 
-- something is wrong with nets in conditional blocks.
-- preprocessor conditionals need to align to scopes.
 - tab completion needs work.
+- preprocessor conditionals need to align to scopes.

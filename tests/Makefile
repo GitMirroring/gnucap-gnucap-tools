@@ -1,5 +1,5 @@
 GNUCAP = ../gncp
-GCENV =
+GCENV = GNUCAP_PLUGPATH=.:$(shell gnucap-conf --pkglibdir)
 
 TESTS = \
 	c_if.0.gc \
@@ -9,14 +9,19 @@ TESTS = \
 	lang.0.gc \
 	sckt.0.gc \
 	sckt.1.gc \
-	sckt.2.gc
+	sckt.2.gc \
+	sckt.3.gc \
+	sckt.4.gc
 
 LOGS = ${TESTS:%=%.log}
 OUTS = ${TESTS:%=%.out}
 
 check: ${LOGS}
 
-${OUTS}: %.out: %
+gncp:
+	ln -s .. gncp
+
+${OUTS}: %.out: % | gncp
 	${GCENV} ${GNUCAP} $< | sed -e '1,/^default\ plugins/d' > $@
 
 ${LOGS}: %.log: %.out %.ref

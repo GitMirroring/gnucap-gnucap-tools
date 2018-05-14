@@ -45,11 +45,14 @@ LIBS = ${GNUCAP_LIBS} -lreadline
 %.o: %.cc
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -fPIC -shared -c -o $@ $<
 
+# hack: pull in modified lang_verilog
+c_vpp.so: c_vpp.o lang_verilog.o
+	$(CXX) $(LDFLAGS) -shared -o $@ $+ ${GNUCAP_PKGLIBS}
+
 %.so: %.o
 	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
 
-# BUG: linking statically.
-gncp: ${MODULES:%.so=%.o} main.o
+gncp: main.o
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $+ $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =

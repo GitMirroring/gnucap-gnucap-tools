@@ -105,6 +105,17 @@ static void read_startup_files(void)
       CMD::command("`include " + name, &CARD_LIST::card_list);
     }else{
       CMD::command(std::string("load " DEFAULT_PLUGINS), &CARD_LIST::card_list);
+
+      command_dispatcher.uninstall("paramset");
+      command_dispatcher.uninstall("module");
+      command_dispatcher.uninstall("macromodule");
+      command_dispatcher.uninstall("verilog");
+      language_dispatcher.uninstall("verilog");
+
+      CMD::command(std::string("load gncp/tab_completion.so"), &CARD_LIST::card_list);
+      CMD::command(std::string("load gncp/c_include.so"), &CARD_LIST::card_list);
+      CMD::command(std::string("load gncp/c_history.so"), &CARD_LIST::card_list);
+      CMD::command(std::string("load gncp/c_vpp.so"), &CARD_LIST::card_list);
     }
   }
   {
@@ -208,7 +219,7 @@ static void process_cmd_line(int argc, char * const*argv)
           CMD::cmdproc(cmd, &CARD_LIST::card_list);
           break;
         case 'I': untested();
-          gnucap_includepath += std::string(":") + optarg;
+          CMD::command(std::string("`add_include ") + optarg, &CARD_LIST::card_list);
           break;
         case 'i':
           CMD::command(std::string("`include ") + optarg, &CARD_LIST::card_list);
