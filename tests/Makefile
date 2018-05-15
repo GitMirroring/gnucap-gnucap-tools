@@ -6,6 +6,13 @@ TESTS = \
 	c_if.0.gc \
 	c_if.1.gc \
 	c_if.2.gc \
+	c_define.0.gc \
+	c_define.1.gc \
+	c_elsif.0.gc \
+	c_elsif.1.gc \
+	c_elsif.2.gc \
+	c_elsif.3.gc \
+	c_elsif.4.gc \
 	c_include.0.gc \
 	lang.0.gc \
 	sckt.0.gc \

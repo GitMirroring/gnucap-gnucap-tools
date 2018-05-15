@@ -11,5 +11,9 @@ resistor R(0,1);
 `endif
 `endif
 
+`ifndef GNUCAP
+resistor RGNU(0,1);
+`endif
+
 list
 end

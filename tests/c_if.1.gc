@@ -18,5 +18,21 @@ resistor R2(0,1);
 resistor ERROR(0,1);
 `endif
 
+`if 1
+resistor R3(0,1);
+`else
 list
+`else
+list
+`endif
+
+`if 0
+list
+`else
+list
+`else
+list
+`endif
+
+
 end

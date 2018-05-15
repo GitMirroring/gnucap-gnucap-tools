@@ -1,0 +1,4 @@
+`elsif 1 
+^ ? stray `elsif
+`elsif 1 
+^ ? bogus `elsif

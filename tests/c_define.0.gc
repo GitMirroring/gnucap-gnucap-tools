@@ -1,0 +1,35 @@
+verilog
+
+`define FOO
+
+// hmm, the tokenizer eats "="
+`define BAR=123
+
+`ifdef FOO
+resistor R1(0,1);
+`else
+resistor ERROR(0,1);
+`endif
+
+`ifdef BAR
+resistor R1(0,1);
+`else
+resistor ERROR(0,1);
+`endif
+
+`ifndef NN
+resistor R1(0,1);
+`else
+resistor ERROR(0,1);
+`endif
+
+`undef BAR
+`ifndef BAR
+resistor R1(0,1);
+`else
+resistor ERROR2(0,1);
+`endif
+
+list
+
+end

@@ -1,0 +1,11 @@
+>>>>>`if 1 
+>>>>>list 
+>>>>>`elsif 1 
+>>>>>`elsif 
+`elsif 
+^ ? misplaced `elsif
+>>>>>list 
+resistor #() R1 (.p(0),.n(1));
+// unmatched 
+>>>>>end 
+bad internal command: clear

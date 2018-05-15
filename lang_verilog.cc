@@ -229,9 +229,10 @@ DEV_DOT* LANG_VERILOG::parse_command(CS& cmd, DEV_DOT* x)
 
   cmd.reset();
   if(cmd.peek()=='`'){
-    trace0("PUSH");
+    trace1("PUSH SCOPE", cmd.fullstring());
     owner_hack.push(x->owner());
     CMD::cmdproc(cmd, scope);
+    trace1("POP SCOPE", cmd.fullstring());
     owner_hack.pop();
   }else{
     CMD::cmdproc(cmd, scope);

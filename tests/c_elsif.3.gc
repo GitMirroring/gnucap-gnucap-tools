@@ -1,0 +1,14 @@
+verilog
+
+`if 0
+resistor ERROR(0,1);
+`elsif 0
+resistor ERROR(0,1);
+`elsif 1
+resistor R2(0,1);
+`elsif 0
+resistor ERROR(0,1);
+`endif
+
+list
+end

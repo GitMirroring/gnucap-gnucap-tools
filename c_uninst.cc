@@ -37,7 +37,7 @@ public:
 			return;
 		}
 		std::string what;
-		while(cmd.more()){ untested();
+		while(cmd.more()){
 			cmd >> what;
 			d->uninstall(what);
 		}

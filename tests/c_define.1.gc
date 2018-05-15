@@ -1,0 +1,29 @@
+verilog
+
+`define FOO
+`define FOO
+`define GNUCAP
+
+`ifdef FOO
+resistor #() R1(1 0);
+`endif
+
+`ifdef GNUCAP
+resistor #() RGNU(1 0);
+`endif
+
+`undef FOO
+`undef BAR
+`undef FOO
+
+`ifdef FOO
+resistor #() R2(1 0);
+`endif
+
+`ifndef FOO
+resistor #() R2(2 0);
+`endif
+
+list
+
+end
