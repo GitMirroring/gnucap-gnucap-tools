@@ -1,10 +1,32 @@
 #ifndef GNUCAP_MAIN_CONFIG_H
 #define GNUCAP_MAIN_CONFIG_H
 /*--------------------------------------------------------------------------*/
-char const* systemstartpath();
-char const* systemstartfile(char const*);
+#include <io_trace.h>
+#include <libgen.h> // basename
+#include <l_lib.h>
+
+static char const* systemstartfile(char const* x)
+{
+	static char buf[512];
+	x = basename((char*) x);
+
+	sprintf(buf, "%s.rc", x);
+	trace1("systemstartfile", buf);
+	return buf;
+}
+
+static char const* systemstartpath()
+{
+	if(const char* x=getenv("GNUCAP_SYSCONFDIR")){
+		trace1("systemstartpath from env", x);
+		return x;
+	}else{
+		trace1("systemstartpath default", DEFAULT_SYSTEMSTARTPATH);
+		return DEFAULT_SYSTEMSTARTPATH;
+	}
+}
 /* configuration */
-// #define GNUCAP_PLUGPATH "/usr/local/lib/gnucap"
+#define GNUCAP_PLUGPATH "@plugpath@"
 /*--------------------------------------------------------------------------*/
 /* user interface preferences */
 #define DEFAULT_LANGUAGE "acs"
@@ -36,7 +58,7 @@ char const* systemstartfile(char const*);
   #define SYSTEMSTARTFILE systemstartfile(argv[0])
 #endif
 #if !defined(DEFAULT_SYSTEMSTARTPATH)
-  #define DEFAULT_SYSTEMSTARTPATH "/usr/local/etc"
+  #define DEFAULT_SYSTEMSTARTPATH "@sysconfdir@"
 #endif
 #if !defined(SYSTEMSTARTPATH)
   #define SYSTEMSTARTPATH systemstartpath()

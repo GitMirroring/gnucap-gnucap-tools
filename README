@@ -34,7 +34,9 @@ your-own-flavour> ...
 
 == installation
 
-$ make install
+(unless you know what you are doing)
+*** you need to install gncp so it works out of the box ***
+see INSTALL for instructions
 
 == TODO/WIP
 
