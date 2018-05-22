@@ -1,0 +1,11 @@
+verilog
+options trace
+
+`if 1
+resistor R2(0,1);
+`else
+resistor ERROR1(0,1);
+`endif
+
+list
+end

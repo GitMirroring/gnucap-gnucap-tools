@@ -1,0 +1,12 @@
+
+verilog
+
+`if 0
+`else
+`elsif GNUCAP
+resistor ERROR(1,2)
+`endif
+
+list
+
+end

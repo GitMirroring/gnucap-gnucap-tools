@@ -1,0 +1,17 @@
+verilog
+
+`define FOO
+
+// weird, "elsif ..." actually means "elsif defined( ... )"
+
+`ifndef FOO
+resistor #() E(0,1);
+`elsif FOO
+resistor #() r(0,1);
+`elsif BAR
+resistor #() E(0,1);
+`endif
+
+list
+
+end

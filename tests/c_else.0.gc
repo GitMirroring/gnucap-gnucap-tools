@@ -1,0 +1,16 @@
+verilog
+
+`else
+
+`if 0
+resistor ERROR(0,1);
+`else
+resistor Relse(0,1);
+`else
+resistor RE(0,1);
+`endif
+
+`else
+
+list
+end

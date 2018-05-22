@@ -1,7 +1,7 @@
 `endif 
 ^ ? unmatched endif
 `else 
-^ ? bogus else
+^ ? misplaced else
 `endif 
 ^ ? unmatched endif
 resistor #() R (.p(0),.n(1));

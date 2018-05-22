@@ -1,16 +1,16 @@
 verilog
-options trace
-
 
 `if 1
-list
 resistor R1(0,1);
+list
 `elsif 1
 resistor ERROR(0,1);
 `endif
 
+list
+
 // unmatched
 `elsif
-
 list
+
 end

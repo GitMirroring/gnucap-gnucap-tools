@@ -1,13 +1,12 @@
 verilog
 
 `if 1
+resistor R1(1,2);
 `else
+resistor E(1,2);
 `elsif 1
+resistor E2(1,2);
 `endif
 
-`if 0
-`else
-`elsif 1
-`endif
-
+list
 end

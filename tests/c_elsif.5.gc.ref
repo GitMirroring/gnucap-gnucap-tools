@@ -1,0 +1,2 @@
+// weird, "elsif ..." actually means "elsif defined( ... )" 
+resistor #() r (.p(0),.n(1));

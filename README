@@ -41,7 +41,6 @@ see INSTALL for instructions
 == TODO/WIP
 
 - need a sensible package name
-- more test coverage
 - -b is still missing (and other slight deviations)
 - per directory rc
 - undef-all/reset command (hook into clear)
@@ -50,5 +49,6 @@ see INSTALL for instructions
 
 == BUGS/LIMITATIONS
 
+- not sure if verilog has `if 0/1
 - tab completion needs work.
 - preprocessor conditionals need to align to scopes.

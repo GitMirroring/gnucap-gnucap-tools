@@ -1,10 +1,7 @@
-resistor #() Relse (.p(0),.n(1));
-resistor #() R (.p(0),.n(1));
-`else 
-^ ? unmatched else
-resistor #() Relse (.p(0),.n(1));
-resistor #() R (.p(0),.n(1));
 resistor #() R2 (.p(0),.n(1));
 resistor #() R3 (.p(0),.n(1));
 `else 
-^ ? unmatched else
+^ ? double else?
+resistor #() R2 (.p(0),.n(1));
+resistor #() R3 (.p(0),.n(1));
+resistor #() R0 (.p(0),.n(1));

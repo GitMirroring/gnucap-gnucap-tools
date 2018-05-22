@@ -1,10 +1,18 @@
 verilog
 
 `if 0
-resistor ERROR(0,1);
-`elsif 1
+resistor ERROR0(0,1);
+`elsif GNUCAP
 resistor R0(0,1);
 list
+`endif
+
+`if 0
+resistor ERROR1(0,1);
+`elsif FOOO
+resistor ERROR2(0,1);
+`elsif GNUCAP
+resistor R1(0,1);
 `endif
 
 list

@@ -1,38 +1,22 @@
 verilog
 
-`if 0
-resistor ERROR(0,1);
-`else
-resistor Relse(0,1);
-`endif
-
-`if 1
-resistor R(0,1);
-`endif
-
-list
-
 `if 1
 resistor R2(0,1);
-`else
-resistor ERROR(0,1);
-`endif
-
-`if 1
 resistor R3(0,1);
 `else
-list
-`else
-list
+resistor ERROR1(0,1);
 `endif
+
+list
 
 `if 0
-list
+resistor ERROR1(0,1);
 `else
-list
+resistor R0(0,1);
 `else
-list
+resistor ERROR1(0,1);
 `endif
 
+list
 
 end
