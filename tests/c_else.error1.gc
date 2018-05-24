@@ -1,0 +1,15 @@
+verilog
+
+`message hello
+
+`ifdef GNUCAP
+`else
+`else
+`else
+`else
+`else
+`endif
+
+`message world
+
+end

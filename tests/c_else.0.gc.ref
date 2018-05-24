@@ -1,7 +1,3 @@
-`else 
-^ ? misplaced else
-`else 
-^ ? double else?
-`else 
-^ ? misplaced else
-resistor #() Relse (.p(0),.n(1));
+hello world 
+okay 
+//`message error 

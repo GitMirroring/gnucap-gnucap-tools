@@ -4,4 +4,5 @@ not defined: BAR
 not defined: FOO
 resistor #() R1 (.p(1),.n(0));
 resistor #() RGNU (.p(1),.n(0));
+//resistor #() R2(1 0); 
 resistor #() R2 (.p(2),.n(0));

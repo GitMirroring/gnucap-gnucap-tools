@@ -16,6 +16,4 @@ list
 resistor R3(0,1);
 list
 
-// unmatched
-`endif
 end

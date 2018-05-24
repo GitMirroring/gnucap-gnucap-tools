@@ -1,0 +1,8 @@
+verilog
+
+`message hello
+`endif
+`message world
+
+list
+end

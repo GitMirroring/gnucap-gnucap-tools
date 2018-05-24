@@ -1,0 +1,21 @@
+verilog
+
+`message unmatched test
+`elsif
+
+`message nest test
+`if 1
+`message good.
+`elsif 0
+`message error1
+`elsif 1
+`message error2
+`elsif 0
+`else
+`elsif GNUCAP
+`message error
+`endif
+
+list
+
+end

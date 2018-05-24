@@ -32,6 +32,7 @@ GNUCAP_CPPFLAGS+= -DHAVE_LIBREADLINE
 
 MODULES = \
 	c_include.so \
+	c_message.so \
 	c_uninst.so \
 	c_vpp.so \
 	c_history.so \

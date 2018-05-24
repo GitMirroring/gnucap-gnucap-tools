@@ -1,0 +1,5 @@
+`elsif 1 
+^ ? `elsif after else?
+resistor #() R1 (.p(1),.n(2));
+//resistor E(1,2); 
+//resistor E2(1,2); 

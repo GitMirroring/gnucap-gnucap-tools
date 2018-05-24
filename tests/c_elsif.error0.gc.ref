@@ -1,0 +1,10 @@
+unmatched test 
+`elsif 
+^ ? misplaced `elsif
+nest test 
+good. 
+`elsif GNUCAP 
+^ ? `elsif after else?
+//`message error1 
+//`message error2 
+//`message error 

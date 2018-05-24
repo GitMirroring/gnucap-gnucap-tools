@@ -1,16 +1,12 @@
 verilog
 
-`else
+`message hello world
 
 `if 0
-resistor ERROR(0,1);
+`message error
 `else
-resistor Relse(0,1);
-`else
-resistor RE(0,1);
+`message okay
 `endif
-
-`else
 
 list
 end

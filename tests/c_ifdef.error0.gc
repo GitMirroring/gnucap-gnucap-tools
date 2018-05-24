@@ -1,0 +1,15 @@
+verilog
+
+`message hello
+
+`ifdef
+`message FAIL
+`endif
+
+`message hello2
+
+`ifndef
+`message hmmm
+`endif
+
+end

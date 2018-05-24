@@ -3,6 +3,7 @@ verilog
 
 `if 0
 `else
+`message here!
 `elsif GNUCAP
 resistor ERROR(1,2)
 `endif

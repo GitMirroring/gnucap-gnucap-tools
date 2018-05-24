@@ -1,16 +1,13 @@
 verilog
 
-`if 1
-resistor R1(0,1);
-list
-`elsif 1
-resistor ERROR(0,1);
+`ifdef GNUCAP
+`message 1
+`elsif BAR
+`message 2
+`else
+`message 3
 `endif
 
-list
-
-// unmatched
-`elsif
 list
 
 end

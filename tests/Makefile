@@ -3,20 +3,28 @@ GCENV = GNUCAP_PLUGPATH=.:$(shell gnucap-conf --pkglibdir) \
         GNUCAP_SYSCONFDIR=..
 
 TESTS = \
+	c_else.error0.gc \
+	c_else.error1.gc \
+	c_ifdef.error0.gc \
+	c_ifdef.0.gc \
+	c_ifdef.1.gc \
 	c_if.0.gc \
 	c_if.1.gc \
-	c_if.2.gc \
 	c_else.0.gc \
 	c_else.1.gc \
+	c_else.2.gc \
+	c_else.3.gc \
 	c_define.0.gc \
 	c_define.1.gc \
+	c_endif.error0.gc \
+	c_elsif.error0.gc \
+	c_elsif.error1.gc \
+	c_elsif.error2.gc \
 	c_elsif.0.gc \
 	c_elsif.1.gc \
 	c_elsif.2.gc \
 	c_elsif.3.gc \
-	c_elsif.4.gc \
 	c_elsif.5.gc \
-	c_elsif.6.gc \
 	c_include.0.gc \
 	lang.0.gc \
 	sckt.0.gc \

@@ -1,5 +1,9 @@
 // hmm, the tokenizer eats "=" 
 resistor #() R1 (.p(0),.n(1));
+//resistor ERROR(0,1); 
 resistor #() R1 (.p(0),.n(1));
+//resistor ERROR(0,1); 
 resistor #() R1 (.p(0),.n(1));
+//resistor ERROR(0,1); 
 resistor #() R1 (.p(0),.n(1));
+//resistor ERROR2(0,1); 

@@ -1,0 +1,20 @@
+
+verilog
+
+`if 0
+`message x
+`message y
+`if 0
+`if 0
+`if 0
+`endif
+`endif
+`endif
+`message fail
+`else
+`message pass
+`endif
+
+list
+
+end

@@ -1,0 +1,16 @@
+verilog
+
+`ifdef GNUCAP
+`ifdef GNUCAP
+`ifdef GNUCAP
+`ifdef GNUCAP
+`ifdef XXX
+`else
+`message nest
+`endif
+`endif
+`endif
+`endif
+`endif
+
+end

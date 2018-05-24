@@ -12,5 +12,6 @@ unload gncp/c_uninst.so
 
 attach gncp/tab_completion.so
 attach gncp/c_include.so
+attach gncp/c_message.so
 attach gncp/c_history.so
 attach gncp/c_vpp.so
