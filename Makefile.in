@@ -49,7 +49,7 @@ Makefile: Makefile.in
 config.h: config.h.in
 	./configure @STATUS@
 
-LIBS = ${GNUCAP_LIBS} -lreadline
+LIBS = ${GNUCAP_LIBS}
 
 %.o: %.cc
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -fPIC -shared -c -o $@ $<
