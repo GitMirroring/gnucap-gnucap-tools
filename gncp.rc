@@ -1,3 +1,15 @@
+attach gncp/c_message.so
+
+* sign_on
+`message Gnucap : The Gnu Circuit Analysis Package
+`message Never trust any version less than 1.0
+`message Copyright 1982-2017, Albert Davis
+`message Gnucap comes with ABSOLUTELY NO WARRANTY
+`message This is free software, and you are welcome
+`message to redistribute it under the terms of
+`message the GNU General Public License, version 3 or later.
+`message See the file "COPYING" for details.
+
 * this is what upstream gnucap does by default
 attach gnucap-default-plugins.so
 
@@ -12,6 +24,6 @@ unload gncp/c_uninst.so
 
 attach gncp/tab_completion.so
 attach gncp/c_include.so
-attach gncp/c_message.so
 attach gncp/c_history.so
 attach gncp/c_vpp.so
+

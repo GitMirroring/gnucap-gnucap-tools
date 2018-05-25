@@ -66,21 +66,6 @@ struct JMP_BUF{
   sigjmp_buf p;
 } env;
 /*--------------------------------------------------------------------------*/
-static void sign_on(void)
-{
-  IO::mstdout <<
-    "Gnucap : The Gnu Circuit Analysis Package\n"
-    "Never trust any version less than 1.0\n"
-    "Copyright 1982-2017, Albert Davis\n"
-    "Gnucap comes with ABSOLUTELY NO WARRANTY\n"
-    "This is free software, and you are welcome\n"
-    "to redistribute it under the terms of \n"
-    "the GNU General Public License, version 3 or later.\n"
-    "See the file \"COPYING\" for details.\n"
-    "main version: " PATCHLEVEL "\n"
-    "core-lib version: " << lib_version() << "\n";
-}
-/*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 static void prepare_env()
 {
@@ -297,7 +282,6 @@ int MAIN::operator()(int argc, char *const* argv)
   try {
 
     SET_RUN_MODE xx(rBATCH);
-    sign_on();
     if (!sigsetjmp(env.p, true)) {
       read_startup_files(argv);
       setup_traps();
