@@ -14,6 +14,7 @@ TESTS = \
 	c_else.1.gc \
 	c_else.2.gc \
 	c_else.3.gc \
+	c_else.4.gc \
 	c_define.0.gc \
 	c_define.1.gc \
 	c_endif.error0.gc \

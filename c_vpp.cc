@@ -95,7 +95,13 @@ public:
 	}
 public:
 	void if0(CS& cmd, CARD_LIST* Scope){
-		_nest.push(c_disabled);
+		status_t t = c_disabled;
+		if(!_nest.size()){
+		}else if(c_active & _nest.top()){
+		}else{
+			t = status_t(t | c_done);
+		}
+		_nest.push(t);
 		cond_block(cmd, Scope, true);
 	}
 	void if1(CS& cmd, CARD_LIST* Scope){
