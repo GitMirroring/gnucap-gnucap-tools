@@ -184,6 +184,19 @@ static void setup_traps(void)
   //signal(SIGABRT,sig_abrt);
 }
 /*--------------------------------------------------------------------------*/
+/* finish: clean up after a command
+ * deallocates space, closes plot windows, resets i/o redirection, etc.
+ * This is done separately for exception handling.
+ * If a command aborts, clean-up is still done, leaving a consistent state.
+ * //BUG// It is a function to call as a remnant of old C code.
+ * Should be in a destructor, so it doesn't need to be explicitly called.
+ */
+static void finish(void)
+{
+  plclose();
+  outreset();
+}
+/*--------------------------------------------------------------------------*/
 static void process_cmd_line(int argc, char * const*argv)
 {
   int opt;
@@ -243,7 +256,17 @@ static void process_cmd_line(int argc, char * const*argv)
     fprintf(stderr, "Expected argument after options\n");
     exit(EXIT_FAILURE);
   }else if(optind < argc){
-    CMD::command(std::string("`include ") + argv[optind], &CARD_LIST::card_list);
+    try {
+      CMD::command(std::string("include ") + argv[optind++], &CARD_LIST::card_list);
+    }catch (Exception& e) {itested();
+      error(bDANGER, e.message() + '\n');
+      finish();
+    }
+    if (optind >= argc) {itested();
+      //CMD::command("end", &CARD_LIST::card_list);
+      throw Exception_Quit("");
+    }else{untested();
+    }
   }
 
 }
