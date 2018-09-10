@@ -3,6 +3,10 @@ CONTENTS
 gnucap.mk: compile gnucap plugins.
 c_attach.so: auto-compile during attach
 
+LICENSE
+
+gnucap-make is licensed under GPL-3+.
+
 USAGE
 
 just build a plugin

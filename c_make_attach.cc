@@ -1,6 +1,7 @@
 /*                               -*- C++ -*-
  * Copyright (C) 2007 Albert Davis
- * Author: Albert Davis <aldavis@gnu.org>
+ * Author: 2016 Felix Salfelder <felix@salfelder.org>
+ *         2007 Albert Davis <aldavis@gnu.org>
  *
  * This file is part of "Gnucap", the Gnu Circuit Analysis Package
  *
