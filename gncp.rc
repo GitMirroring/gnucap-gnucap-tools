@@ -27,3 +27,4 @@ attach gncp/c_include.so
 attach gncp/c_history.so
 attach gncp/c_vpp.so
 
+history on

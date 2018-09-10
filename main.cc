@@ -86,27 +86,11 @@ static void read_startup_files(char *const* argv)
   {
     // TODO: look in $HOME/.gnucap/config:/etc/gnucap/config
     std::string name = findfile(SYSTEMSTARTFILE, SYSTEMSTARTPATH, R_OK);
-    if (name != "") {
+    if (name != "") { untested();
       CMD::command("include " + name, &CARD_LIST::card_list);
     }else{ untested();
       CMD::command(std::string("load " DEFAULT_PLUGINS), &CARD_LIST::card_list);
-
-      command_dispatcher.uninstall("paramset");
-      command_dispatcher.uninstall("module");
-      command_dispatcher.uninstall("macromodule");
-      command_dispatcher.uninstall("verilog");
-      language_dispatcher.uninstall("verilog");
-
-      CMD::command(std::string("load gncp/tab_completion.so"), &CARD_LIST::card_list);
-      CMD::command(std::string("load gncp/c_include.so"), &CARD_LIST::card_list);
-      CMD::command(std::string("load gncp/c_history.so"), &CARD_LIST::card_list);
-      CMD::command(std::string("load gncp/c_vpp.so"), &CARD_LIST::card_list);
     }
-    std::string gh = std::string(getenv("HOME")) + "/.gnucap_history";
-
-    // TODO: use rc?
-    CMD::command("history < " + gh, NULL);
-    CMD::command("log >> " + gh, NULL);
   }
   {
     // TODO: also scan parent directories
@@ -206,7 +190,7 @@ static void process_cmd_line(int argc, char * const*argv)
   nsecs = 0;
   try{
     while ((opt = getopt(argc, argv, "a:b:c:i:vI:D:U:")) != -1) { untested();
-      switch (opt) { untested();
+      switch (opt) {
         case 'a': untested();
           CMD::command(std::string("attach ") + optarg, &CARD_LIST::card_list);
           break;

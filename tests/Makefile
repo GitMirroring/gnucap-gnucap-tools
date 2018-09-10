@@ -1,6 +1,7 @@
 GNUCAP = ../gncp
 GCENV = GNUCAP_PLUGPATH=.:$(shell gnucap-conf --pkglibdir) \
         GNUCAP_SYSCONFDIR=..
+LN_S = ln -s
 
 TESTS = \
 	c_else.error0.gc \
@@ -40,7 +41,7 @@ OUTS = ${TESTS:%=%.out}
 check: ${LOGS}
 
 gncp:
-	ln -s .. gncp
+	[ -e gncp ] || ${LN_S} .. gncp
 
 ${OUTS}: %.out: % | gncp
 	${GCENV} ${GNUCAP} $< | sed -e '1,/^default\ plugins/d' > $@

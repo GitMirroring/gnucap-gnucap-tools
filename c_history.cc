@@ -35,7 +35,12 @@ namespace{
 class CMD_HIST : public CMD {
 public:
 	void do_it(CS& cmd, CARD_LIST*) {
-		if (cmd.umatch("<")) {
+		if (cmd.umatch("on")) {
+			std::string gh = std::string(getenv("HOME")) + "/.gnucap_history";
+
+			CMD::command("history < " + gh, NULL);
+			CMD::command("log >> " + gh, NULL);
+		}else if (cmd.umatch("<")) {
 			if(use_readline){
 				std::string fn;
 				cmd >> fn;
