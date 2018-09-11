@@ -1,5 +1,5 @@
 GNUCAP_CONF = $(shell which gnucap-conf$(SUFFIX))
-PACKAGE_NAME = gncp
+PACKAGE_NAME = gnucap-custom
 
 include Make.override
 
@@ -38,7 +38,7 @@ MODULES = \
 	c_history.so \
 	tab_completion.so
 
-EXECUTABLES = gncp
+EXECUTABLES = gnucap-custom
 CLEANFILES = ${MODULES} ${EXECUTABLES}
 
 all: ${EXECUTABLES} ${MODULES}
@@ -64,17 +64,18 @@ c_vpp.so: c_vpp.o lang_verilog.o
 %.so: %.o
 	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
 
-gncp: main.o config.h
+gnucap-custom: main.o config.h
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =
 
 install: $(EXECUTABLES) $(MODULES) $(EXAMPLES) README
-	-install -d $(DESTDIR)$(GNUCAP_PKGLIBDIR)/gncp
-	install $(MODULES) $(DESTDIR)$(GNUCAP_PKGLIBDIR)/gncp
+	-install -d $(DESTDIR)$(GNUCAP_PKGLIBDIR)/custom
+	install $(MODULES) $(DESTDIR)$(GNUCAP_PKGLIBDIR)/custom
 
 	-install -d $(DESTDIR)$(GNUCAP_EXEC_PREFIX)/bin
 	install $(EXECUTABLES) $(DESTDIR)$(GNUCAP_EXEC_PREFIX)/bin
+	cd $(DESTDIR)$(GNUCAP_EXEC_PREFIX)/bin; ln -sf gnucap-custom gncp
 
 	-install -d $(DESTDIR)$(GNUCAP_DOCDIR)/$(PACKAGE_NAME)
 	install README $(DESTDIR)$(GNUCAP_DOCDIR)/$(PACKAGE_NAME)

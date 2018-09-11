@@ -1,6 +1,7 @@
-gncp an alternative/experimental main with stuff I find useful
+gnucap-custom provides a basis for gnucap customisations including stuff and
+work in progress that i find useful.
 
-== like gnucap main executable plus
+== 'gncp'. out of the box example, with all features enabled.
 
 - readline persistent history
 - make transitive relative includes work
@@ -14,16 +15,18 @@ gncp an alternative/experimental main with stuff I find useful
 
 == plugins
 
-some functionality is provided as plugins.
+most functionality is provided as plugins, and extends libgnucap. It can be
+used from whichever gnucap program, e.g.
 
-$ gnucap -a gncp/c_include.so       # provides `include command
-$ gnucap -a gncp/tab_completion.so  # enables tab_completion
+$ gnucap -a custom/c_include.so       # provides `include command
+$ gnucap -a custom/tab_completion.so  # enables tab_completion
 (etc.)
 
-== custom executables
+== creating custom executables
 
-load $sysconfdir/basename(argv[0]).rc upon start
-take GNUCAP_SYSCONFDIR from environment, if specified.
+gncp loads $sysconfdir/basename(argv[0]).rc upon startup. it takes
+GNUCAP_SYSCONFDIR (if specified) from the environment as an override for
+$sysconfdir.
 
 now its possible to have local custom installations.
 $ export GNUCAP_SYSCONFDIR=$HOME/.gnucap:/etc    # put in ~/.profile?
@@ -40,7 +43,6 @@ see INSTALL for instructions
 
 == TODO/WIP
 
-- need a sensible package name
 - -b is still missing (and other slight deviations)
 - per directory rc
 - undef-all/reset command (hook into clear)
@@ -49,6 +51,8 @@ see INSTALL for instructions
 
 == BUGS/LIMITATIONS
 
-- not sure if verilog has `if 0/1
-- tab completion needs work.
-- preprocessor conditionals need to align to scopes.
+- lang_vpp:
+ - not sure if verilog has `if 0/1
+ - requires patched lang_verilog
+ - preprocessor conditionals must be aligned to scopes.
+- tab_completion: needs work.

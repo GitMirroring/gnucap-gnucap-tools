@@ -40,10 +40,10 @@ OUTS = ${TESTS:%=%.out}
 
 check: ${LOGS}
 
-gncp:
-	[ -e gncp ] || ${LN_S} .. gncp
+custom:
+	[ -e custom ] || ${LN_S} .. custom
 
-${OUTS}: %.out: % | gncp
+${OUTS}: %.out: % | custom
 	${GCENV} ${GNUCAP} $< | sed -e '1,/^default\ plugins/d' > $@
 
 ${LOGS}: %.log: %.out %.ref
