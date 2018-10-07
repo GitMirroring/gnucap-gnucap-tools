@@ -1,0 +1,12 @@
+Makefile
+config.h
+config.log
+
+*.so
+*.o
+gncp
+
+tests/*.log
+tests/*.out
+
+*~
