@@ -1,3 +1,22 @@
+#                 -*- Makefile -*-
+# Copyright (C) 2018 Felix Salfelder
+# Author: Felix Salfelder <felix@salfelder.org>
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3, or (at your option)
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+# 02110-1301, USA.
+
 GNUCAP_CONF = $(shell which gnucap-conf$(SUFFIX))
 PACKAGE_NAME = gnucap-custom
 
@@ -15,7 +34,8 @@ ifneq ($(GNUCAP_CONF),)
 # TODO complete gnucap-conf
 	 GNUCAP_PREFIX = $(shell $(GNUCAP_CONF) --exec-prefix)# BUG, should be prefix!
 	 GNUCAP_EXEC_PREFIX = @prefix@
-	 GNUCAP_DOCDIR = @docdir@
+#	 GNUCAP_DOCDIR = @docdir@  not yet
+	 GNUCAP_DOCDIR = @prefix@/share/doc/gnucap
 	 GNUCAP_SYSCONFDIR = @sysconfdir@
 else
     $(info no gnucap-conf, this will not work.)
@@ -41,7 +61,10 @@ MODULES = \
 EXECUTABLES = gnucap-custom
 CLEANFILES = ${MODULES} ${EXECUTABLES}
 
-all: ${EXECUTABLES} ${MODULES}
+all: ${EXECUTABLES} ${MODULES} gncp
+
+gncp:
+	ln -sf gnucap-custom $@
 
 Makefile: Makefile.in
 	./configure @STATUS@

@@ -274,11 +274,12 @@ public:
 private:
   SIM_DATA _sim_data;
   PROBE_LISTS _probe_lists;
-} main_;
+};
 /*--------------------------------------------------------------------------*/
 int main(int argc, char *const* argv)
 {
-  return main_(argc, argv);
+  MAIN m;
+  return m(argc, argv);
 }
 /*--------------------------------------------------------------------------*/
 int MAIN::operator()(int argc, char *const* argv)

@@ -1,0 +1,29 @@
+verilog
+
+`ifndef GNUCAP
+`message ERROR 0
+
+`ifdef UNDEFINED
+`message ERROR 1
+`else
+`message ERROR 2
+`endif
+
+`endif
+
+`if 0
+ `if 0
+ `message ERROR 3
+ `else
+ `message ERROR 4
+ `endif
+`else
+ `if 0
+ `message ERROR 5
+ `else
+ `message OK
+ `endif
+`endif
+
+end
+
