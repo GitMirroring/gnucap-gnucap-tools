@@ -88,7 +88,7 @@ c_vpp.so: c_vpp.o lang_verilog.o
 	$(CXX) $(LDFLAGS) -shared -o $@ $< ${GNUCAP_PKGLIBS}
 
 gnucap-custom: main.o config.h
-	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(GNUCAP_LDFLAGS) $(LIBS)
+	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(LDFLAGS) $(GNUCAP_LDFLAGS) $(LIBS)
 
 EXAMPLES =
 
