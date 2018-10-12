@@ -37,7 +37,7 @@ echo plugpath:   $plugpath
 STATUS="$*"
 
 fill_template() {
-t=$( tempfile )
+t=$( mktemp )
 sed -e "s#@prefix@#$prefix#" \
     -e "s#@exec_prefix@#$prefix#" \
     -e "s#@libdir@#$prefix/lib#" \
