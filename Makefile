@@ -14,7 +14,8 @@ ifneq ($(GNUCAP_CONF),)
 #	 GNUCAP_PREFIX = $(shell $(GNUCAP_CONF) --prefix)
 # TODO complete gnucap-conf
 	 GNUCAP_PREFIX = $(shell $(GNUCAP_CONF) --exec-prefix)# BUG, should be prefix!
-	 GNUCAP_DOCDIR = $(shell $(GNUCAP_CONF) --docdir)
+#	 GNUCAP_DOCDIR = $(shell $(GNUCAP_CONF) --docdir) ... TODO
+	 GNUCAP_DOCDIR = $(shell $(GNUCAP_EXEC_PREFIX))/doc/gnucap
 else
     $(info no gnucap-conf, this will not work)
 endif
