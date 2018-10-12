@@ -26,6 +26,7 @@
 #include <string.h>
 #include <io_trace.h>
 #include <globals.h>
+#include <cstdio>
 
 namespace{
 /*--------------------------------------------------------------------------*/
