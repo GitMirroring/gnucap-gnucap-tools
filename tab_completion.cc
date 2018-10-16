@@ -21,12 +21,12 @@
  *------------------------------------------------------------------
  * tab completion
  */
+#include <cstdio> // sometimes needed by readline?
 #include <readline/readline.h>
 #include <iostream>
 #include <string.h>
 #include <io_trace.h>
 #include <globals.h>
-#include <cstdio>
 
 namespace{
 /*--------------------------------------------------------------------------*/
