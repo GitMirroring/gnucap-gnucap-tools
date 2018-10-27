@@ -40,7 +40,7 @@
 namespace {
 
 #if 0
-  bool search_file( std::string &name ){
+  bool search_file( std::string &name ){ untested();
     const char* h ="HOME";
     const char* home= getenv(h);
 
@@ -51,8 +51,8 @@ namespace {
 
     // FIXME. use libpath 
 
-    for(int i=1; i<4 ; i++) {
-      if ( FILE* tmp = fopen( (pathlist[i] + "/" + name).c_str(), "r" ) ) {
+    for(int i=1; i<4 ; i++) { untested();
+      if ( FILE* tmp = fopen( (pathlist[i] + "/" + name).c_str(), "r" ) ) { untested();
         fclose(tmp);
         name = pathlist[i]+"/"+name;
         return true;
@@ -71,7 +71,7 @@ T getenv(const std::string& s, T def) {
   char* ev = ::getenv(s.c_str());
   if(!ev){
     return def;
-  }else{
+  }else{ untested();
     return T(ev);
   }
 }
@@ -79,9 +79,20 @@ T getenv(const std::string& s, T def) {
 std::map<const std::string, void*> attach_list;
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
+struct built_in_load{
+  built_in_load(){
+    _cmd = command_dispatcher["load"];
+    if(!_cmd){ untested();
+      throw(Exception("need load command"));
+    }else{
+    }
+  }
+  CMD* _cmd;
+}bil;
+/*--------------------------------------------------------------------------*/
 class CMD_ATTACH : public CMD {
   static void compile(string& filename, string source, string make);
-  static void* do_attach(string filename, int flags, bool force=false);
+  static void do_attach(string filename, int flags, bool force=false);
 public:
   void do_it(CS& cmd, CARD_LIST*)
   {
@@ -93,16 +104,16 @@ public:
     // RTLD_NOW means to resolve symbols on loading
     // RTLD_LOCAL means symbols defined in a plugin are local
     do {
-      if (cmd.umatch("public ")) {
+      if (cmd.umatch("public ")) { untested();
 	dl_scope = RTLD_GLOBAL;
 	// RTLD_GLOBAL means symbols defined in a plugin are global
 	// Use this when a plugin depends on another.
-      }else if (cmd.umatch("lazy ")) {
+      }else if (cmd.umatch("lazy ")) { untested();
 	check = RTLD_LAZY;
 	// RTLD_LAZY means to defer resolving symbols until needed
 	// Use when a plugin will not load because of unresolved symbols,
 	// but it may work without it.
-      }else if (cmd.umatch("force ")) {
+      }else if (cmd.umatch("force ")) { untested();
 	force = true;
 	// ignore version mismatch of some kind
       }else{
@@ -117,14 +128,14 @@ public:
     OMSTREAM _out = IO::mstdout;
 // uf?!    _out.outset(cmd);
 
-    if(file_name==""){
+    if(file_name==""){ untested();
       string comma;
       for (std::map<std::string, void*>::iterator
-	  ii = attach_list.begin(); ii != attach_list.end(); ++ii) {
-	if (ii->second) {
+	  ii = attach_list.begin(); ii != attach_list.end(); ++ii) { untested();
+	if (ii->second) { untested();
 	  _out << comma << ii->first;
 	  comma = ",\n";
-	}else{
+	}else{ untested();
 	}
       }
       _out << "\n";
@@ -133,8 +144,8 @@ public:
 
     void*& handle = attach_list[file_name];
     trace2("...", file_name, handle);
-    if (handle) {
-      if (CARD_LIST::card_list.is_empty()) {
+    if (handle) { untested();
+      if (CARD_LIST::card_list.is_empty()) { untested();
 	cmd.warn(bDANGER, here, "\"" + file_name + "\": already loaded, replacing");
 	dlclose(handle);
 	handle = NULL;
@@ -148,7 +159,7 @@ public:
     string source_filename(file_name);
     // FIXME: incomplete... some more control...
     // global list of supported suffixes?
-    if (file_name.size()>3 && !strcmp(file_name.c_str()+file_name.size()-3,".so")) {
+    if (file_name.size()>3 && !strcmp(file_name.c_str()+file_name.size()-3,".so")) { untested();
       source_filename = "";
     }else if (file_name.size()>3 && file_name.c_str()[file_name.size()-3] == '.') {
       file_name[file_name.size()-2]='s';
@@ -160,7 +171,7 @@ public:
 	source_filename = string(cwd) + "/" + source_filename;
 	free(cwd);
       }
-    } else {
+    } else { untested();
       source_filename = "";
     }
 
@@ -169,69 +180,30 @@ public:
       assert(source_filename[0]=='/');
       try {
 	compile(file_name, source_filename, make);
-      }catch(Exception& e){
+      }catch(Exception& e){ untested();
 	cmd.reset(here);
 	throw Exception_CS(e.message(), cmd);
       }
     }
 
-    try {
-      assert(!handle);
-      handle = do_attach(file_name, check | dl_scope, force);
-    } catch (Exception& e) {
-      trace0("do_attach threw");
-      cmd.reset(here);
-      throw Exception_CS(e.message(), cmd);
-    }
-    trace0("done attach");
+    do_attach(file_name, check | dl_scope, force);
   }
 } p1;
 DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "attach|load", &p1);
 /*--------------------------------------------------------------------------*/
-void* CMD_ATTACH::do_attach(string file_name, int flags, bool force)
+void CMD_ATTACH::do_attach(string file_name, int flags, bool force)
 {
-  void* handle = dlopen(file_name.c_str(), flags);
-  char* e = dlerror();
-  if(e || !handle ) {
-    throw Exception("cannot attach (" + string(e) + ")");
-  }else if (handle) {
-//    const char* (*name)() = (const char*(*)()) dlsym(handle, "interface_name");
-    e = dlerror();
-    if (force) {
-      trace1("forced load...", file_name);
-    } else if (e && !force) {
-      dlclose(handle);
-      throw Exception(file_name + " lacks interface information");
-    } else if (e && !force) { untested();
-      dlclose(handle); untested();
-      throw Exception("lacks interface name");
-    } else {}
-
-    unsigned (*version)() = (unsigned(*)()) dlsym(handle, "interface_version");
-    e = dlerror();
-#if 0 // uf
-    if (force) {
-    } else if ((e || !version) && !force) { untested();
-      dlclose(handle);
-      throw Exception("lacks interface version");
-    } else if (strcmp(name(), interface_name())) {
-      string n(name());
-      dlclose(handle);
-      throw Exception(file_name + ": wrong interface ("+ n +
-				", not " + string(interface_name()) + ")");
-    } else if (interface_version() == version()) {
-    } else if (HAVE_GIT_REPO) { untested();
-      throw Exception("loading " + file_name + ": plugin (" + to_string(version()) +
-           ") doesnt match git revision (" + to_string(interface_version()) + ")");
-    } else { untested();
-      throw Exception(string("plugin too ") + ((interface_version() < version())?"new":"old"));
-    }
-#endif
-    assert(handle);
-    return handle;
-  }else{itested();
-    throw Exception(dlerror());
+  std::string cmd;
+  if(flags & RTLD_GLOBAL){ untested();
+    cmd += "public ";
+  }else{
   }
+  if(flags & RTLD_LAZY){ untested();
+    cmd += "lazy ";
+  }else{
+  }
+  CS Cmd(CS::_STRING, cmd + file_name);
+  bil._cmd->do_it(Cmd, NULL);
 }
 /*--------------------------------------------------------------------------*/
 void CMD_ATTACH::compile(string &filename, string source_filename, string make)
@@ -254,17 +226,19 @@ void CMD_ATTACH::compile(string &filename, string source_filename, string make)
   char* tmplt = NULL;
   char* t = NULL;
 
-  if (filename[0]!='/') {
+  if (filename[0]=='/') { untested();
+  }else if (filename[0]=='.') {
+  }else{
     filename = "./" + filename;
   }
 
-  if (!sostat && ccattrib.st_mtime < soattrib.st_mtime) {
+  if (!sostat && ccattrib.st_mtime < soattrib.st_mtime) { untested();
     trace0("so exists and is newer");
     return;
-  } else if(!sostat) {
+  } else if(!sostat) { untested();
     trace0("so needs to be refreshed");
     f = fopen(filename.c_str(),"a");
-    if (f) {
+    if (f) { untested();
       trace0("so is writable");
       fclose(f);
     } else { untested();
@@ -302,56 +276,11 @@ void CMD_ATTACH::compile(string &filename, string source_filename, string make)
 //    // rm -r t;
 //  }
 
-  if(childret){
+  if(childret){ untested();
     throw Exception("cannot make " + filename + "(" + to_string(childret) + ")");
   }
 }
 /*--------------------------------------------------------------------------*/
-/*--------------------------------------------------------------------------*/
-class CMD_DETACH : public CMD {
-public:
-  void do_it(CS& cmd, CARD_LIST*)
-  {
-    if (CARD_LIST::card_list.is_empty()) {
-      unsigned here = cmd.cursor();
-      std::string file_name;
-      cmd >> file_name;
-      
-      void* handle = attach_list[file_name];
-      if (handle) {
-	dlclose(handle);
-	attach_list[file_name] = NULL;
-      }else{itested();
-	cmd.reset(here);
-	throw Exception_CS("plugin not attached", cmd);
-      }
-    }else{itested();
-      throw Exception_CS("detach prohibited when there is a circuit", cmd);
-    }
-  }
-} p2;
-DISPATCHER<CMD>::INSTALL d2(&command_dispatcher, "detach|unload", &p2);
-/*--------------------------------------------------------------------------*/
-class CMD_DETACH_ALL : public CMD {
-public:
-  void do_it(CS& cmd, CARD_LIST*)
-  {
-    if (CARD_LIST::card_list.is_empty()) {
-      for (std::map<std::string, void*>::iterator
-	     ii = attach_list.begin(); ii != attach_list.end(); ++ii) {
-	void* handle = ii->second;
-	if (handle) {
-	  dlclose(handle);
-	  ii->second = NULL;
-	}else{
-	}
-      }
-    } else {
-      throw Exception_CS("detach prohibited when there is a circuit", cmd);
-    }
-  }
-} p3;
-DISPATCHER<CMD>::INSTALL d3(&command_dispatcher, "detach_all", &p3);
 /*--------------------------------------------------------------------------*/
 }
 /*--------------------------------------------------------------------------*/

@@ -43,11 +43,11 @@ gnucap.mk${SUFFIX}: gnucap.mk.in
 	    < $< > $@
 	chmod +x $@
 
-c_make_attach.so: CPPFLAGS += "-DGNUCAP_MAKE=\"${GNUCAP_MAKE}\""
-c_make_attach.so: CPPFLAGS += "-DGNUCAP_CPPFLAGS=\"${GNUCAP_CPPFLAGS}\""
+c_make_attach.so: MAKE_CPPFLAGS += "-DGNUCAP_MAKE=\"${GNUCAP_MAKE}\""
+c_make_attach.so: MAKE_CPPFLAGS += "-DGNUCAP_CPPFLAGS=\"${GNUCAP_CPPFLAGS}\""
 
 %.so: %.cc
-	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) $(LDFLAGS) -o $@ $< $(LIBS)
+	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(MAKE_CPPFLAGS) $(GNUCAP_CPPFLAGS) $(LDFLAGS) -o $@ $< $(LIBS)
 
 hellocheck: ${PLUGIN_FILES}
 	GNUCAP_MAKE=./${GNUCAP_MAKE}\
