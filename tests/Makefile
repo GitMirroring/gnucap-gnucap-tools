@@ -4,6 +4,8 @@ GCENV = GNUCAP_PLUGPATH=.:$(shell gnucap-conf --pkglibdir) \
 LN_S = ln -s
 
 TESTS = \
+	c_cmk.1.gc \
+	c_cmk.2.gc \
 	c_else.error0.gc \
 	c_else.error1.gc \
 	c_ifdef.error0.gc \

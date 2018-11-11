@@ -1,0 +1,20 @@
+load ../c_cmk.so
+spice
+
+R3 e d 1
+R1 a b 1
+R1 a bb 1
+R1 aa bb 1
+R1 a c 1
+R3 f f 1
+R3 g f 1
+R1 g c 1
+
+
+.list
+.op
+.status notime
+.cmk .
+.op
+.status notime
+.end

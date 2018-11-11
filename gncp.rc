@@ -26,5 +26,6 @@ attach custom/tab_completion.so
 attach custom/c_include.so
 attach custom/c_history.so
 attach custom/c_vpp.so
+attach custom/c_cmk.so
 
 history on

@@ -51,6 +51,7 @@ GNUCAP_CPPFLAGS+= -DDEFAULT_LANGUAGE=\"acs\"
 GNUCAP_CPPFLAGS+= -DHAVE_LIBREADLINE
 
 MODULES = \
+	c_cmk.so \
 	c_include.so \
 	c_message.so \
 	c_uninst.so \

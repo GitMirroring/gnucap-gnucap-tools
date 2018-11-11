@@ -20,6 +20,7 @@ used from whichever gnucap program, e.g.
 
 $ gnucap -a custom/c_include.so       # provides `include command
 $ gnucap -a custom/tab_completion.so  # enables tab_completion
+$ gnucap -a custom/c_cmk.so           # node ordering
 (etc.)
 
 == creating custom executables
