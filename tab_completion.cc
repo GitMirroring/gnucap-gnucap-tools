@@ -32,12 +32,13 @@ namespace{
 /*--------------------------------------------------------------------------*/
 char * cmd_generator(const char *text, int state)
 { untested();
-	static int list_index, len;
-	char *name;
+//	static int list_index;
+	static int len;
+//	char *name;
 	static DISPATCHER<CMD>::const_iterator ci;
 
 	if (!state) { untested();
-		list_index = 0;
+//		list_index = 0;
 		len = strlen(text);
 		ci = command_dispatcher.begin();
 	}

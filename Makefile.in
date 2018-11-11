@@ -25,7 +25,7 @@ include Make.override
 ifneq ($(GNUCAP_CONF),)
     CXX = $(shell $(GNUCAP_CONF) --cxx)
     GNUCAP_CPPFLAGS = $(shell $(GNUCAP_CONF) --cppflags) -DADD_VERSION -DPIC
-    GNUCAP_CXXFLAGS = $(shell $(GNUCAP_CONF) --cxxflags)
+    GNUCAP_CXXFLAGS = $(shell $(GNUCAP_CONF) --cxxflags) -Wall
 	 GNUCAP_PKGLIBDIR = @pkglibdir@
 	 GNUCAP_PLUGPATH = @plugpath@
 	 GNUCAP_LDFLAGS = $(shell $(GNUCAP_CONF) --ldflags)
