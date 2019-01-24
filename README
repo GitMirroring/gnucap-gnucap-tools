@@ -1,17 +1,26 @@
 gnucap-custom provides a basis for gnucap customisations including stuff and
-work in progress that i find useful.
+work in progress that I find useful.
 
-== 'gncp'. out of the box example, with all features enabled.
+== gnucap-custom (the binary)
+
+an executable allowing for easy customisation. This replaces the
+upstream gnucap executable in some situations.
+
+ options are (some are subject to plugins)
+   -v file.v          # process verilog file
+   -DXXX, -UXXX       # "`define XXX", "`undef XXX"
+   -I/path/to/stuff   # append to `include path
+
+== 'gncp'. out of the box example
+
+this is just a symlink to gnucap-custom, and a corresponding rc.
+it has all available features enabled.
 
 - readline persistent history
 - make transitive relative includes work
 - GNUCAP_INCLUDEPATH environment controls `include
 - (partial) verilog preprocessing, `if(n)def etc.
-
-- additional options for gncp
-   -v file.v          # process verilog file
-   -DXXX, -UXXX       # "`define XXX", "`undef XXX"
-   -I/path/to/stuff   # append to `include path
+- load .cc files directly (compile on demand).
 
 == plugins
 
@@ -21,25 +30,27 @@ used from whichever gnucap program, e.g.
 $ gnucap -a custom/c_include.so       # provides `include command
 $ gnucap -a custom/tab_completion.so  # enables tab_completion
 $ gnucap -a custom/c_cmk.so           # node ordering
+$ gnucap -a custom/c_make_attach.so   # build and load plugins in 1 go
 (etc.)
 
 == creating custom executables
 
-gncp loads $sysconfdir/basename(argv[0]).rc upon startup. it takes
+gnucap loads $sysconfdir/basename(argv[0]).rc upon startup. it takes
 GNUCAP_SYSCONFDIR (if specified) from the environment as an override for
 $sysconfdir.
 
 now its possible to have local custom installations.
 $ export GNUCAP_SYSCONFDIR=$HOME/.gnucap:/etc    # put in ~/.profile?
 $ echo stuff > $HOME/.gnucap/foocap.rc           # configure something
-$ ln -s  /usr/bin/gncp $HOME/.bin/foocap         # or wherever it is.
+$ ln -s  /usr/bin/gnucap $HOME/.bin/foocap       # or wherever it is.
 $ foocap                                         # reads stuff
 your-own-flavour> ...
 
 == installation
 
-(unless you know what you are doing)
-*** you need to install gncp so it works out of the box ***
+you need to install gnucap-custom (the binary) so this works without
+additional environment tweaks (recommended).
+
 see INSTALL for instructions
 
 == TODO/WIP
