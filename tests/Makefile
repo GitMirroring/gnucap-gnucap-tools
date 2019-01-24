@@ -2,6 +2,7 @@ GNUCAP = ../gncp
 GCENV = GNUCAP_PLUGPATH=.:$(shell gnucap-conf --pkglibdir) \
         GNUCAP_SYSCONFDIR=..
 LN_S = ln -s
+GNUCAP_MAKE = gnucap.mk
 
 TESTS = \
 	c_cmk.1.gc \
@@ -40,7 +41,15 @@ TESTS = \
 LOGS = ${TESTS:%=%.log}
 OUTS = ${TESTS:%=%.out}
 
-check: ${LOGS}
+hellocheck:
+	GNUCAP_MAKE=../${GNUCAP_MAKE}\
+	   echo end | gnucap${SUFFIX} -a ../c_make_attach.so -a ./hello.cc | grep helloworld
+	
+loadcheck:
+	../gnucap.mk${SUFFIX} bm_wrapper.so
+	echo end | gnucap${SUFFIX} -a ./bm_wrapper.so
+
+check: loadcheck hellocheck ${LOGS}
 
 custom:
 	[ -e custom ] || ${LN_S} .. custom
@@ -51,4 +60,4 @@ ${OUTS}: %.out: % | custom
 ${LOGS}: %.log: %.out %.ref
 	diff -rup $*.out $*.ref > $@
 
-.PHONY: ${OUTS}
+.PHONY: ${OUTS} loadcheck hellocheck

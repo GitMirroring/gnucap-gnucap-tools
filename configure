@@ -1,7 +1,9 @@
 #!/bin/sh
-# configure for executable
+# configure gnucap-custom
+# (c) 2018-2019 Felix Salfelder
+# GPLv3+
 
-mkdir -p O
+GNUCAP_CONF=gnucap-conf
 #-------------  Stuff added to enable --prefix  --------------
 if test "x$1" != "x"; then
     # echo Found input parameter -- $1
@@ -21,14 +23,18 @@ if test "x$1" != "x"; then
 else
     # echo "No input parameter found."
     #  Just use the default prefix dir
-    prefix=$( gnucap-conf --exec-prefix )
-    pkglibdir=$( gnucap-conf --pkglibdir )
-    plugpath=$( gnucap-conf --pkglibdir )
-    sysconfdir=$( gnucap-conf --sysconfdir )
+    prefix=$( ${GNUCAP_CONF} --exec-prefix )
+    pkglibdir=$( ${GNUCAP_CONF} --pkglibdir )
+    plugpath=$( ${GNUCAP_CONF} --pkglibdir )
+    sysconfdir=$( ${GNUCAP_CONF} --sysconfdir )
 fi
 
 # bug. this is not implemented consistently.
+GNUCAP_CPPFLAGS="$(${GNUCAP_CONF} --cppflags) -DADD_VERSION -DPIC"
+GNUCAP_CXXFLAGS="$(${GNUCAP_CONF} --cxxflags) -fPIC -shared"
+GNUCAP_LDFLAGS="$(${GNUCAP_CONF} --ldflags)"
 CXX=${CXX-c++}
+WHICH_MAKE="$(which make)"
 
 echo prefix:     $prefix
 echo pkglibdir:  $pkglibdir
@@ -49,16 +55,24 @@ sed -e "s#@prefix@#$prefix#" \
     -e "s#@CXXFLAGS@#$CCFLAGS#" \
     -e "s#@LIBS@#-lgnucap#" \
     -e "s#@STATUS@#$STATUS#" \
+    -e "s#@GNUCAP_CPPFLAGS@#${GNUCAP_CPPFLAGS}#" \
+    -e "s#@GNUCAP_LDFLAGS@#${GNUCAP_LDFLAGS}#" \
+    -e "s#@GNUCAP_CXXFLAGS@#${GNUCAP_CXXFLAGS}#" \
+    -e "s#@WHICH_MAKE@#${WHICH_MAKE}#" \
     -e "s#@CXX@#$CXX#" < $1.in > $t
 if diff $1 $t 2>/dev/null >/dev/null; then
+	echo "$1 is up to date"
 	rm $t;
 else
+	echo "creating $1"
 	mv $t $1;
 fi
 }
 
 fill_template config.h
 fill_template Makefile
+fill_template gnucap.mk
+chmod +x gnucap.mk
 
 echo -n "# " > config.log
 date >> config.log
