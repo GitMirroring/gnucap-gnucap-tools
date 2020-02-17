@@ -1,0 +1,5 @@
+#!/bin/sh
+dir=`dirname $0`
+export LD_LIBRARY_PATH=$dir/../apps/.libs
+export GNUCAP_PLUGPATH=$dir/../apps/.libs
+$dir/gnucap.real "$@"
