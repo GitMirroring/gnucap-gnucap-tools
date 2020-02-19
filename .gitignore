@@ -1,0 +1,4 @@
+*.in
+!gnucap.in
+
+m4/*.m4
