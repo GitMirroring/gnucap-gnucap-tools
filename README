@@ -4,10 +4,14 @@ $ autotools/bootstrap
 will create "configure.gnu", which should behave much like a normal autotools
 "configure" script
 
-TODO: does not yet work on mingw.
-- configure.ac needs to detect condition (see e.g. qucs)
-- plugins need to be linked to libgnucap (see e.g. apps/Make2.mingw32 +31)
-- WORKAROUND: "make APPS_LIBADD=../lib/libgnucap.la"
+TODO: non-POSIX systems.
+- TEST: configure.ac needs to detect condition (e.g. from qucs)
+- plugins need to be linked to libgnucap (apps.am, cf. apps/Make2.mingw32 +31)
+- (WORKAROUND: "make APPS_LIBADD=../lib/libgnucap.la")
+
+TODO: cross compile
+- somehing like ./configure --build i686-pc-linux-gnu --host i586-mingw32msvc
+- need to build modelgen twice. how?
 
 # gdb use in autotools
 libtool --mode=execute gdb --args ../bd/main/gnucap.real -b d_logic_tr_db1.ckt

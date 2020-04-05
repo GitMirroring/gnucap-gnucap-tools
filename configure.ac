@@ -33,6 +33,17 @@ AM_CONFIG_HEADER([config.h])
 # AM_CONFIG_HEADER([main/config.h])
 AM_SILENT_RULES([yes])
 
+# found in qucs. untested.
+case $host_os in
+  *mingw* | *msys* | *cygwin*)
+    HOST_OS_W=yes
+  ;;
+  *)
+    HOST_OS_W=no
+  ;;
+esac
+AM_CONDITIONAL(HOST_WIN32, test x$HOST_OS_W = xyes)
+
 AM_PROG_AR
 LT_INIT([disable-static])
 

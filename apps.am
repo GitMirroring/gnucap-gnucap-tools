@@ -30,6 +30,12 @@ BUILT_SOURCES = ${GENERATED_SRCS} ${GENERATED_HDRS}
 .model.cc:
 .cc.o:
 
+# TODO. test this.
+# #if HOST_WIN32
+# this is non
+# APPS_LIBADD = ../lib/libgnucap.la
+# #endif
+
 %.cc %.h: %.model
 	$(AM_V_GEN)$(GNUCAP_MODELGEN) $<
 	@touch $*.cc
