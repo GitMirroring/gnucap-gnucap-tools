@@ -13,5 +13,15 @@ TODO: cross compile
 - somehing like ./configure --build i686-pc-linux-gnu --host i586-mingw32msvc
 - need to build modelgen twice. how?
 
+cross compilation
+- Supported by autotools [1]
+- Select toolchain (Debian package? or [2]?). untested
+- Need a compiler on target platform. Which one?
+- TODO: deal with modelgen.
+  WORKAROND: "make GNUCAP_MODELGEN=gnucap-modelgen"
+
 # gdb use in autotools
 libtool --mode=execute gdb --args ../bd/main/gnucap.real -b d_logic_tr_db1.ckt
+
+[1] https://www.gnu.org/software/automake/manual/html_node/Cross_002dCompilation.html
+[2] mxe.cc
