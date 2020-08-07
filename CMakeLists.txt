@@ -66,8 +66,8 @@ set(pkglibdir "${CMAKE_INSTALL_FULL_LIBDIR}/gnucap")
 
 # Write configuration to header file.
 configure_file(
-    "${PROJECT_SOURCE_DIR}/config.h.in"
-    "${PROJECT_BINARY_DIR}/config.h"
+    "${PROJECT_SOURCE_DIR}/../main/config.h.in"
+    "${PROJECT_BINARY_DIR}/main/config.h"
     )
 
 # configure RPATH
