@@ -69,6 +69,7 @@ configure_file(
     "${PROJECT_SOURCE_DIR}/../main/config.h.in"
     "${PROJECT_BINARY_DIR}/main/config.h"
     )
+set(GENERATED_HEADER_DIR ${CMAKE_CURRENT_BINARY_DIR})
 
 # configure RPATH
 set(CMAKE_MACOSX_RPATH FALSE)  # don't use RPATH for MacOSX
