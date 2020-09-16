@@ -5,7 +5,7 @@
 #                            COPYRIGHT
 #
 #  Copyright (C) 2005, 2006 Dan McMahill
-#                2013, 2019 Felix Salfelder
+#                2013, 2019, 2020 Felix Salfelder
 #
 #  This program is free software; you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by
@@ -49,18 +49,14 @@ LT_INIT([disable-static])
 
 AC_MSG_CHECKING([if debug code should be compiled in])
 AC_ARG_ENABLE([debug],
-[  --enable-debug            Enable building of debug code. [[default: disabled]]],
-[
-if test "X$enable_debug" = "Xno" ; then
-	AC_MSG_RESULT([no])
-else
-	AC_MSG_RESULT([yes])
-	enable_debug=yes
-fi
-],
-[
+	AS_HELP_STRING([--enable-debug], [Enable building of debug code. [[default: disabled]]]))
+
+AS_IF([test X$enable_debug = Xno], [
 	AC_MSG_RESULT([no])
 	enable_debug=no
+], [
+	AC_MSG_RESULT([yes])
+	enable_debug=yes
 ])
 
 AC_MSG_CHECKING([whether to emit pedantic compiler warnings])
