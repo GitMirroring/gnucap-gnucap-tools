@@ -63,6 +63,20 @@ fi
 	enable_debug=no
 ])
 
+AC_MSG_CHECKING([whether to emit pedantic compiler warnings])
+AC_ARG_ENABLE([pedantic],
+	AS_HELP_STRING([--enable-pedantic], [Enable pedantic compiler warnings,
+						Implies debug mode. [[default: disabled]]]))
+
+AS_IF([test X$enable_pedantic = Xno], [
+	AC_MSG_RESULT([no])
+	enable_pedantic=no
+], [
+	AC_MSG_RESULT([yes])
+	enable_pedantic=yes
+	enable_debug=yes
+])
+
 # Checks for programs.
 AC_PROG_CXX
 AC_PROG_AWK
@@ -164,9 +178,25 @@ if test "$enable_debug" = "yes" ; then
 else
 	CPPFLAGS="$CPPFLAGS -DNDEBUG"
 fi
+
+if test "$enable_pedantic" = "yes" ; then
+	for flag in -Wextra -Wpedantic; do
+		case " ${CXXFLAGS} " in
+			*\ ${flag}\ *)
+				# flag is already present
+				;;
+			*)
+				CXXFLAGS="$CXXFLAGS ${flag}"
+				;;
+		esac
+	done
+else
+	:
+fi
+
 # if we have gcc and we've asked for debugging then add lots of -W
 if test "x$GCC" = "xyes" -a "$enable_debug" = "yes"; then
-	for flag in -DTRACE_UNTESTED -Wall -W -Wno-sign-compare \
+	for flag in -Wall -W -Wno-sign-compare \
 		-Wpointer-arith -Wcast-qual \
 		-Wwrite-strings -Wconversion \
 		-Woverloaded-virtual -O2 -Wlong-long \
