@@ -51,12 +51,12 @@ AC_MSG_CHECKING([if debug code should be compiled in])
 AC_ARG_ENABLE([debug],
 	AS_HELP_STRING([--enable-debug], [Enable building of debug code. [[default: disabled]]]))
 
-AS_IF([test X$enable_debug = Xno], [
-	AC_MSG_RESULT([no])
-	enable_debug=no
-], [
+AS_IF([test X$enable_debug = Xyes], [
 	AC_MSG_RESULT([yes])
 	enable_debug=yes
+], [
+	AC_MSG_RESULT([no])
+	enable_debug=no
 ])
 
 AC_MSG_CHECKING([whether to emit pedantic compiler warnings])
@@ -64,13 +64,13 @@ AC_ARG_ENABLE([pedantic],
 	AS_HELP_STRING([--enable-pedantic], [Enable pedantic compiler warnings,
 						Implies debug mode. [[default: disabled]]]))
 
-AS_IF([test X$enable_pedantic = Xno], [
-	AC_MSG_RESULT([no])
-	enable_pedantic=no
-], [
+AS_IF([test X$enable_pedantic = Xyes], [
 	AC_MSG_RESULT([yes])
 	enable_pedantic=yes
 	enable_debug=yes
+], [
+	AC_MSG_RESULT([no])
+	enable_pedantic=no
 ])
 
 # Checks for programs.
