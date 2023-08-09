@@ -29,7 +29,7 @@ AC_PREREQ(2.64)
 AC_INIT([gnucap], [dev-0831])
 AM_INIT_AUTOMAKE([-Wno-portability -Wall silent-rules foreign])
 AC_CONFIG_MACRO_DIR([autotools/m4])
-AM_CONFIG_HEADER([config.h])
+AC_CONFIG_HEADERS([config.h])
 # AM_CONFIG_HEADER([main/config.h])
 AM_SILENT_RULES([yes])
 

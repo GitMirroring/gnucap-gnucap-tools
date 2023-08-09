@@ -33,7 +33,7 @@ examplesdir = ${docdir}/examples
 
 install-data-local:
 	install -d ${DESTDIR}${examplesdir}
-	install --mode=664 -t ${DESTDIR}${examplesdir} ${srcdir}/*.ckt ${srcdir}/*.gc
+	install -m 664 ${srcdir}/*.ckt ${srcdir}/*.gc ${DESTDIR}${examplesdir}
 
 uninstall-local:
 	rm -rf ${DESTDIR}${examplesdir}

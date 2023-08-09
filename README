@@ -1,4 +1,4 @@
-$ cd .. # project/git/tarball root
+$ cd .. # project git or tarball root
 $ autotools/bootstrap
 
 will create "configure.gnu", which should behave much like a normal autotools
@@ -10,7 +10,7 @@ TODO: non-POSIX systems.
 - (WORKAROUND: "make APPS_LIBADD=../lib/libgnucap.la")
 
 TODO: cross compile
-- somehing like ./configure --build i686-pc-linux-gnu --host i586-mingw32msvc
+- something like ./configure --build i686-pc-linux-gnu --host i586-mingw32msvc
 - need to build modelgen twice. how?
 
 cross compilation
