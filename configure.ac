@@ -196,7 +196,8 @@ if test "x$GCC" = "xyes" -a "$enable_debug" = "yes"; then
 		-Wpointer-arith -Wcast-qual \
 		-Wwrite-strings -Wconversion \
 		-Woverloaded-virtual -O2 -Wlong-long \
-		-Wsign-compare -Wcast-align ; do
+		-Wsign-compare -Wcast-align \
+		-Wsuggest-override ; do
 		case " ${CFLAGS} " in
 			*\ ${flag}\ *)
 				# flag is already present
