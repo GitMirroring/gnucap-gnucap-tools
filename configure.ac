@@ -260,6 +260,7 @@ pkglibdir="${libdir}/$PACKAGE"
 # pkglibdir_expanded=`echo ${pkglibdir}`
 AC_SUBST([pkglibdir])
 AC_SUBST([pkglibdir_expanded], [`eval eval echo ${pkglibdir}`])
+AC_SUBST([sysconfdir_expanded], [`eval eval echo ${sysconfdir}`])
 
 AC_OUTPUT
 
@@ -270,6 +271,8 @@ AC_MSG_RESULT([
    libdir:                   $libdir
    pkglibdir:                $pkglibdir
    pkglibdir_expanded:       $pkglibdir_expanded
+   sysconfdir:               $sysconfdir
+   sysconfdir_expanded:      $sysconfdir_expanded
    CPPFLAGS:                 $CPPFLAGS
    CFLAGS:                   $CFLAGS
    CXXFLAGS:                 $CXXFLAGS
