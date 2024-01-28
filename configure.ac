@@ -195,6 +195,7 @@ if test "x$GCC" = "xyes" -a "$enable_debug" = "yes"; then
 	for flag in -Wall -W -Wno-sign-compare \
 		-Wpointer-arith -Wcast-qual \
 		-Wwrite-strings -Wconversion \
+		-Wshadow \
 		-Woverloaded-virtual -O2 -Wlong-long \
 		-Wsign-compare -Wcast-align \
 		-Wsuggest-override ; do
