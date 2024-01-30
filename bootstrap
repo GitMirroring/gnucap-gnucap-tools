@@ -6,7 +6,7 @@
 # system.  Should only need to be done once.
 
 [ -e configure.ac ] || ln -s autotools/configure.ac
-
+cut -d" " -f 4 include/patchlev.h | sed 's/[\."]//g' > VERSION
 CONFIGURE_OUTPUT=-oconfigure.gnu
 
 # for now avoid using bash as not everyone has that installed
@@ -21,8 +21,8 @@ esac
 echo "Running aclocal..."
 aclocal -Iautotools/m4 || exit 1
 
-echo "Running autoheader..."
-autoheader || exit 1
+# echo "Running autoheader..."
+# autoheader || exit 1
 
 echo "Running libtoolize"
 echo "libtoolize will suggest to edit Makefile.am. but there is no Makefile.am"

@@ -27,6 +27,6 @@
 include ../include/Make1
 
 #------------------------------------------------------------------------
-gnucaphdrdir=$(pkgincludedir)
-gnucaphdr_HEADERS = $(RAW_HDRS) $(RAW_SRCS)
+gnucaphdrdir = $(pkgincludedir)
+gnucaphdr_HEADERS = $(INSTALL_FILES)
 #------------------------------------------------------------------------

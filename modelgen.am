@@ -27,6 +27,7 @@
 #  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
 include ../modelgen/Make1
+LIBS = -lgnucap
 include ../autotools/common.mk
 
 bin_PROGRAMS = gnucap-modelgen

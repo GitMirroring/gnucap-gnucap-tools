@@ -5,7 +5,7 @@
 #                            COPYRIGHT
 #
 #  Copyright (C) 2005, 2006 Dan McMahill
-#                2013, 2019, 2020 Felix Salfelder
+#                2013, 2019 - 2024 Felix Salfelder
 #
 #  This program is free software; you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by
@@ -26,10 +26,10 @@ AC_PREREQ(2.64)
 # this is any file in the source directory
 # used as a check to be sure we found it
 
-AC_INIT([gnucap], [dev-0831])
+AC_INIT([gnucap], [m4_esyscmd_s([cat VERSION])~auto])
 AM_INIT_AUTOMAKE([-Wno-portability -Wall silent-rules foreign])
 AC_CONFIG_MACRO_DIR([autotools/m4])
-AC_CONFIG_HEADERS([config.h])
+# AC_CONFIG_HEADERS([config.h])
 # AM_CONFIG_HEADER([main/config.h])
 AM_SILENT_RULES([yes])
 
@@ -227,14 +227,15 @@ for i in `shopt -s nullglob; echo extern/*`; do
 	AS_IF([test -d $i -a -x $i/configure], [subdirs="$subdirs $i"])
 done
 
-AC_CONFIG_FILES([main/gnucap-conf], [chmod +x main/gnucap-conf])
+AC_CONFIG_FILES([conf/gnucap-conf], [chmod +x conf/gnucap-conf])
 AC_CONFIG_FILES([main/gnucap:autotools/gnucap.in], [chmod +x main/gnucap])
 
 AC_CONFIG_FILES([
-	main/gnucap.conf
-	main/config.h
+	conf/gnucap.conf
+	conf/config.h
 	autotools/Makefile
 	GNUmakefile:autotools/GNUmakefile.in
+	conf/Makefile:autotools/conf.in
 	apps/Makefile:autotools/apps.in
 	include/Makefile:autotools/include.in
 	lib/Makefile:autotools/lib.in

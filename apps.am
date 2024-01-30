@@ -28,7 +28,7 @@
 BUILT_SOURCES = ${GENERATED_SRCS} ${GENERATED_HDRS}
 .model.h:
 .model.cc:
-.cc.o:
+# .cc.o:
 
 # TODO. test this.
 # #if HOST_WIN32

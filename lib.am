@@ -25,6 +25,7 @@
 ##  02110-1301, USA.
 
 include ../lib/Make1
+LIBS =
 include ../autotools/common.mk
 
 lib_LTLIBRARIES = libgnucap.la

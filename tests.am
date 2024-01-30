@@ -29,14 +29,14 @@ GNUCAP = LD_LIBRARY_PATH=$(top_builddir)/lib/.libs:$(top_builddir)/apps/.libs $(
 
 check: gnucap-run
 
-examplesdir = ${docdir}/examples
+testsdir = ${docdir}/tests
 
 install-data-local:
-	install -d ${DESTDIR}${examplesdir}
-	install -m 664 ${srcdir}/*.ckt ${srcdir}/*.gc ${DESTDIR}${examplesdir}
+	install -d ${DESTDIR}${testsdir}
+	install -m 664 ${srcdir}/*.ckt ${srcdir}/*.gc ${DESTDIR}${testsdir}
 
 uninstall-local:
-	rm -rf ${DESTDIR}${examplesdir}
+	rm -rf ${DESTDIR}${testsdir}
 
 gnucap-run:
 	echo end | $(GNUCAP)
